@@ -1,39 +1,1803 @@
-{
-  "name": "react-example",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "engines": {
-    "node": ">=20.19.0"
-  },
-  "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@google/genai": "^2.4.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@vitejs/plugin-react": "^6.1.1",
-    "lucide-react": "^0.546.0",
-    "react": "^19.0.1",
-    "react-dom": "^19.0.1",
-    "vite": "^8.3.0",
-    "express": "^4.21.2",
-    "dotenv": "^17.2.3",
-    "motion": "^12.23.24"
-  },
-  "devDependencies": {
-    "@types/node": "^22.14.0",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
-    "tailwindcss": "^4.3.3",
-    "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
-  }
-}
+<!doctype html>
+<html lang="es" data-theme="bosque">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Escudo Soy Suficiente – Juego de Autoestima Infantil</title>
+    <meta
+      name="description"
+      content="Bono interactivo del kit Soy suficiente y Aprender a quererme para niñas y niños de 8 a 12 años: juegos, calma y superpoderes."
+    />
+    <meta property="og:site_name" content="Mi Escudo Soy Suficiente" />
+    <meta property="og:title" content="Mi Escudo Soy Suficiente" />
+    <meta
+      property="og:description"
+      content="Bono interactivo del kit Soy suficiente y Aprender a quererme para niñas y niños de 8 a 12 años: juegos, calma y superpoderes."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://i.postimg.cc/CxVy4Ljr/Gemini-Generated-Image-rf101yrf101yrf10.jpg"
+    />
+    <meta
+      property="og:image:secure_url"
+      content="https://i.postimg.cc/CxVy4Ljr/Gemini-Generated-Image-rf101yrf101yrf10.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="Carátula de Mi Escudo Soy Suficiente" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mi Escudo Soy Suficiente" />
+    <meta
+      name="twitter:description"
+      content="Bono interactivo del kit Soy suficiente y Aprender a quererme para niñas y niños de 8 a 12 años."
+    />
+    <meta
+      name="twitter:image"
+      content="https://i.postimg.cc/CxVy4Ljr/Gemini-Generated-Image-rf101yrf101yrf10.jpg"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Mi Escudo Soy Suficiente",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "image": "https://i.postimg.cc/CxVy4Ljr/Gemini-Generated-Image-rf101yrf101yrf10.jpg",
+        "description": "Bono interactivo del kit Soy suficiente y Aprender a quererme para niñas y niños de 8 a 12 años."
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root,
+      [data-theme="bosque"] {
+        --bg-canvas: #eef7ff;
+        --bg-surface: #ffffff;
+        --bg-subtle: #e0f2fe;
+        --text-primary: #172554;
+        --text-secondary: #3b5578;
+        --border-color: #bae6fd;
+        --accent: #0284c7;
+        --accent-hover: #0369a1;
+        --accent-soft: #e0f2fe;
+        --accent-text: #0369a1;
+        --mint-bg: #d1fae5;
+        --mint-text: #065f46;
+        --mint-border: #6ee7b7;
+        --warm: #b45309;
+        --warm-fill: #f59e0b;
+        --warm-soft: #fef3c7;
+        --warm-border: #fcd34d;
+        --coral-soft: #ffe4e6;
+        --coral-text: #be123c;
+        --lavender-soft: #ede9fe;
+        --lavender-text: #5b21b6;
+        --shield-rim: #0284c7;
+        --shield-core: #10b981;
+        --shield-heart: #f43f5e;
+      }
+
+      [data-theme="atardecer"] {
+        --bg-canvas: #fffbeb;
+        --bg-surface: #ffffff;
+        --bg-subtle: #ffedd5;
+        --text-primary: #431407;
+        --text-secondary: #7c2d12;
+        --border-color: #fed7aa;
+        --accent: #ea580c;
+        --accent-hover: #c2410c;
+        --accent-soft: #ffedd5;
+        --accent-text: #c2410c;
+        --mint-bg: #dcfce7;
+        --mint-text: #166534;
+        --mint-border: #86efac;
+        --warm: #b45309;
+        --warm-fill: #fbbf24;
+        --warm-soft: #fef9c3;
+        --warm-border: #fde047;
+        --coral-soft: #fce7f3;
+        --coral-text: #9d174d;
+        --lavender-soft: #f3e8ff;
+        --lavender-text: #6b21a8;
+        --shield-rim: #ea580c;
+        --shield-core: #f59e0b;
+        --shield-heart: #ec4899;
+      }
+
+      [data-theme="estelar"] {
+        --bg-canvas: #1e1b4b;
+        --bg-surface: #2a2564;
+        --bg-subtle: #373082;
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --border-color: #4c449e;
+        --accent: #7c3aed;
+        --accent-hover: #6d28d9;
+        --accent-soft: rgba(139, 92, 246, 0.25);
+        --accent-text: #ddd6fe;
+        --mint-bg: rgba(16, 185, 129, 0.22);
+        --mint-text: #6ee7b7;
+        --mint-border: #34d399;
+        --warm: #fde047;
+        --warm-fill: #fbbf24;
+        --warm-soft: rgba(251, 191, 36, 0.18);
+        --warm-border: #f59e0b;
+        --coral-soft: rgba(244, 63, 94, 0.22);
+        --coral-text: #fda4af;
+        --lavender-soft: rgba(56, 189, 248, 0.2);
+        --lavender-text: #bae6fd;
+        --shield-rim: #38bdf8;
+        --shield-core: #a78bfa;
+        --shield-heart: #fb7185;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        line-height: 1.5;
+        padding-bottom: 84px;
+        transition: background-color 200ms ease, color 200ms ease;
+      }
+
+      h1, h2, h3, .font-display {
+        font-family: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+        margin: 0;
+        text-wrap: balance;
+      }
+
+      p { margin: 0; }
+
+      button, input {
+        font-family: inherit;
+      }
+
+      button:focus-visible, input:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* Top Header */
+      .topbar {
+        background-color: var(--bg-surface);
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .topbar-inner {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 0 16px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand-btn {
+        background: none;
+        border: none;
+        padding: 4px 0;
+        color: var(--text-primary);
+        font-family: "Outfit", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .desktop-nav {
+        display: none;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .desktop-nav-btn {
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 6px 2px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: color 150ms ease, border-color 150ms ease;
+      }
+
+      .desktop-nav-btn.active {
+        color: var(--accent-text);
+        border-bottom-color: var(--accent);
+      }
+
+      .star-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 12px;
+        background-color: var(--warm-soft);
+        color: var(--text-primary);
+        font-weight: 700;
+        font-size: 0.88rem;
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+      }
+
+      /* Main Layout */
+      .main-container {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 20px 16px 24px;
+      }
+
+      .home-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .home-right {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .surface-card {
+        background-color: var(--bg-surface);
+        border: 2px solid var(--border-color);
+        border-radius: 24px;
+        padding: 20px;
+      }
+
+      /* Buttons */
+      .btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 2px solid var(--border-color);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        font-size: 0.9rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: transform 120ms ease, background-color 150ms ease;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      /* Shield Area */
+      .shield-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .shield-svg-wrap {
+        width: 184px;
+        height: 210px;
+        margin: 8px auto 0;
+      }
+
+      .progress-track {
+        width: 100%;
+        max-width: 280px;
+        height: 12px;
+        border-radius: 999px;
+        background-color: var(--bg-subtle);
+        overflow: hidden;
+        margin: 12px auto 6px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        background-color: var(--warm-fill);
+        transition: width 400ms ease;
+      }
+
+      .theme-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .theme-btn {
+        min-height: 48px;
+        padding: 8px 6px;
+        border-radius: 14px;
+        border: 2px solid var(--border-color);
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        cursor: pointer;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+
+      .theme-btn.active {
+        background-color: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+
+      .swatch-pair {
+        display: flex;
+        gap: 4px;
+      }
+
+      .swatch-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+      }
+
+      /* Mood Grid */
+      .mood-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .mood-btn {
+        min-height: 56px;
+        padding: 10px 12px;
+        border-radius: 16px;
+        border: 2px solid transparent;
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: transform 120ms ease;
+      }
+
+      .mood-btn:active {
+        transform: scale(0.98);
+      }
+
+      /* Activity Cards */
+      .activity-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .activity-card {
+        min-height: 82px;
+        padding: 16px;
+        border-radius: 18px;
+        border: 2px solid var(--border-color);
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: transform 120ms ease;
+      }
+
+      .activity-card:active {
+        transform: scale(0.98);
+      }
+
+      .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        flex-shrink: 0;
+      }
+
+      /* Badges */
+      .badges-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .badge-card {
+        padding: 14px;
+        border-radius: 16px;
+        border: 2px solid var(--border-color);
+        background-color: var(--bg-canvas);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        opacity: 0.72;
+      }
+
+      .badge-card.unlocked {
+        border-color: var(--accent);
+        opacity: 1;
+      }
+
+      .badge-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      /* Single Activity Stage */
+      .focus-stage {
+        max-width: 720px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .focus-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .prompt-box {
+        border-radius: 18px;
+        padding: 18px;
+        border: 2px solid var(--border-color);
+        margin-top: 10px;
+      }
+
+      .options-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .option-btn {
+        width: 100%;
+        min-height: 56px;
+        padding: 14px;
+        border-radius: 16px;
+        border: 2px solid var(--border-color);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        text-align: left;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 0.96rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 120ms ease;
+      }
+
+      .option-btn:active {
+        transform: scale(0.99);
+      }
+
+      .option-btn:disabled {
+        cursor: default;
+      }
+
+      .option-letter {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #ffffff;
+        flex-shrink: 0;
+      }
+
+      .feedback-box {
+        margin-top: 16px;
+        border-radius: 18px;
+        padding: 16px;
+        border: 2px solid var(--border-color);
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      /* Superpowers */
+      .sp-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .sp-btn {
+        min-height: 52px;
+        padding: 10px 14px;
+        border-radius: 16px;
+        border: 2px solid var(--border-color);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .text-input {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        border: 2px solid var(--border-color);
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-size: 0.95rem;
+      }
+
+      .pride-card {
+        border-radius: 22px;
+        padding: 20px;
+        border: 2px solid var(--warm-border);
+        background-color: var(--warm-soft);
+      }
+
+      /* Breathing Timer */
+      .timer-wrap {
+        padding: 24px 0 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .timer-ring-box {
+        position: relative;
+        width: 220px;
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .breath-orb {
+        position: absolute;
+        width: 156px;
+        height: 156px;
+        border-radius: 999px;
+        transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.8s ease;
+      }
+
+      .timer-center {
+        position: relative;
+        z-index: 2;
+        font-family: "Outfit", sans-serif;
+        font-size: 2.75rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Mobile Bottom Nav */
+      .mobile-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        background-color: var(--bg-surface);
+        border-top: 2px solid var(--border-color);
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        height: 64px;
+        padding: 4px;
+      }
+
+      .mobile-nav-btn {
+        border: none;
+        background: transparent;
+        color: var(--text-secondary);
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        cursor: pointer;
+        min-height: 48px;
+      }
+
+      .mobile-nav-btn.active {
+        background-color: var(--accent-soft);
+        color: var(--accent-text);
+      }
+
+      .footer-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 20px;
+      }
+
+      @media (min-width: 640px) {
+        .activity-grid { grid-template-columns: repeat(2, 1fr); }
+        .badges-grid { grid-template-columns: repeat(2, 1fr); }
+        .sp-grid { grid-template-columns: repeat(2, 1fr); }
+        .surface-card { padding: 24px; }
+      }
+
+      @media (min-width: 900px) {
+        body { padding-bottom: 32px; }
+        .desktop-nav { display: flex; }
+        .mobile-nav { display: none; }
+        .home-grid { grid-template-columns: 360px 1fr; align-items: stretch; }
+        .badges-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" class="brand-btn" id="brandHomeBtn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>Mi Escudo Soy Suficiente</span>
+        </button>
+
+        <nav class="desktop-nav" id="desktopNav" aria-label="Secciones principales"></nav>
+
+        <div class="star-pill" id="headerStarCount">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--warm-fill)" stroke="var(--warm-fill)" stroke-width="2" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span id="starCountText">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container" id="mainRoot"></main>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil"></nav>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var STORAGE_KEY = 'mi_escudo_soy_suficiente_state_v1';
+
+        var THEMES = [
+          { id: 'bosque', name: 'Cielo y Menta', c1: '#0ea5e9', c2: '#10b981' },
+          { id: 'atardecer', name: 'Sol y Fruta', c1: '#f97316', c2: '#fbbf24' },
+          { id: 'estelar', name: 'Galaxia Mágica', c1: '#7c3aed', c2: '#38bdf8' }
+        ];
+
+        var MOODS = [
+          {
+            id: 'enojo',
+            emoji: '😤',
+            label: 'Con enojo o frustración',
+            bg: 'var(--coral-soft)',
+            fg: 'var(--coral-text)',
+            empathy: '¡Se vale sentir enojo! Primero soltemos la tensión del cuerpo para sentirnos mejor.',
+            suggestedTab: 'pausa',
+            suggestedLabel: 'Hacer Pausa de 60 Segundos'
+          },
+          {
+            id: 'duda',
+            emoji: '😟',
+            label: 'Dudando de mí',
+            bg: 'var(--warm-soft)',
+            fg: 'var(--warm)',
+            empathy: 'A todos nos llegan dudas a veces, pero no significan que sean verdad. ¡Vamos a cambiar esas frases!',
+            suggestedTab: 'frase',
+            suggestedLabel: 'Jugar Cambia la Frase'
+          },
+          {
+            id: 'tranquilo',
+            emoji: '😌',
+            label: 'Tranquilo/a',
+            bg: 'var(--mint-bg)',
+            fg: 'var(--mint-text)',
+            empathy: '¡Qué bien! Hoy es un gran día para descubrir cosas geniales sobre ti.',
+            suggestedTab: 'superpoderes',
+            suggestedLabel: 'Ver Mis Superpoderes'
+          },
+          {
+            id: 'reto',
+            emoji: '🚀',
+            label: 'Listo/a para un reto',
+            bg: 'var(--lavender-soft)',
+            fg: 'var(--lavender-text)',
+            empathy: '¡Súper actitud! Pon a prueba cómo responder con calma en situaciones reales.',
+            suggestedTab: 'calma',
+            suggestedLabel: 'Jugar Respuesta con Calma'
+          }
+        ];
+
+        var PHRASE_CHALLENGES = [
+          {
+            id: 'p1',
+            context: 'Error en clase o tarea',
+            prompt: '«Me equivoqué en tres ejercicios de matemáticas. Seguro no sirvo para esto.»',
+            options: [
+              { id: 'a', text: '«Mejor ya no participo para que nadie note que no entendí.»', isStrongest: false, feedback: 'Es súper comprensible querer protegerse cuando algo sale mal, pero esconderte te quita la oportunidad de recibir ayuda. Prueba otra frase.' },
+              { id: 'b', text: '«Equivocarme muestra qué parte todavía estoy aprendiendo. Puedo revisarlo paso a paso.»', isStrongest: true, feedback: '¡Esta frase fortalece mucho tu escudo! Separa un error puntual de quién eres tú y convierte la duda en curiosidad para aprender.' },
+              { id: 'c', text: '«Voy a estudiar sin descansar hasta memorizarlo todo aunque me duela la cabeza.»', isStrongest: false, feedback: 'Ponerle ganas es valioso, pero exigirte sin descanso termina agotándote. Busca una frase firme y amable contigo.' }
+            ]
+          },
+          {
+            id: 'p2',
+            context: 'Comparación con alguien más',
+            prompt: '«Mi compañero dibuja increíble y mis dibujos siempre quedan raros.»',
+            options: [
+              { id: 'a', text: '«Mi estilo está creciendo a mi ritmo. Puedo disfrutar crear sin copiar a nadie.»', isStrongest: true, feedback: '¡Gran elección! Valoras tu propio proceso en lugar de usar el talento de otra persona para hacerte menos.' },
+              { id: 'b', text: '«Ya no voy a dibujar nunca más, para qué si nunca voy a ser el mejor.»', isStrongest: false, feedback: 'Cuando nos comparamos duele y dan ganas de rendirse, pero no necesitas ser "el mejor" para disfrutar algo. Intenta otra opción.' },
+              { id: 'c', text: '«Seguro él nació con magia y por eso a mí nunca me va a salir igual.»', isStrongest: false, feedback: 'Casi siempre hay mucha práctica detrás de lo que parece fácil. Busca una frase que confíe en tu propio camino.' }
+            ]
+          },
+          {
+            id: 'p3',
+            context: 'Pena al hablar en público',
+            prompt: '«Quiero responder la pregunta, pero si digo algo mal todos se van a reír.»',
+            options: [
+              { id: 'a', text: '«Mi voz también merece espacio. Si me equivoco, no pasa nada grave y puedo aprender.»', isStrongest: true, feedback: '¡Exacto! No necesitas respuestas perfectas para tener derecho a participar. Eso hace tu escudo más valiente.' },
+              { id: 'b', text: '«Me quedo callado/a siempre, así nunca corro ningún riesgo.»', isStrongest: false, feedback: 'Quedarse en silencio parece más seguro, pero con el tiempo te hace sentir invisible. Elige una frase que cuide tu valentía.' },
+              { id: 'c', text: '«Si alguien se ríe, significa que de verdad soy tonto/a.»', isStrongest: false, feedback: 'La reacción de otra persona nunca define tu inteligencia ni tu valor. Prueba otra opción que te cuide mejor.' }
+            ]
+          },
+          {
+            id: 'p4',
+            context: 'Frustración al practicar',
+            prompt: '«Llevo tres días practicando este truco o canción y todavía no me sale. Qué desesperación.»',
+            options: [
+              { id: 'a', text: '«Si no me sale rápido es porque no tengo talento para nada.»', isStrongest: false, feedback: 'La frustración hace que todo parezca imposible. Tres días apenas es el comienzo. Prueba otra frase.' },
+              { id: 'b', text: '«Voy a enojarme y aventar las cosas hasta que mágicamente salga bien.»', isStrongest: false, feedback: 'Sentir ganas de explotar pasa cuando algo importa, pero lastimar tus cosas no ayuda a resolverlo. Busca la opción que te fortalezca.' },
+              { id: 'c', text: '«Aprender algo nuevo toma tiempo. Hoy descansaré un poco y mañana intento una parte pequeña.»', isStrongest: true, feedback: '¡Excelente! Dividir el reto en pasos pequeños y respetar tu descanso es una estrategia real de personas fuertes.' }
+            ]
+          },
+          {
+            id: 'p5',
+            context: 'Sentir que no encajas',
+            prompt: '«Hoy no me eligieron primero para el equipo del recreo. Seguro no le caigo bien a nadie.»',
+            options: [
+              { id: 'a', text: '«Voy a cambiar todo lo que me gusta para ver si así me eligen primero.»', isStrongest: false, feedback: 'Querer pertenecer es muy humano, pero dejar de ser tú mismo/a pesa mucho. Mereces amistades que te quieran como eres.' },
+              { id: 'b', text: '«Que no me elijan primero no borra lo que valgo. Puedo acercarme a jugar o buscar a quien sí me valore.»', isStrongest: true, feedback: '¡Muy bien! Proteges tu autoestima y recuerdas que el orden de una fila no mide tu valor como amigo o amiga.' },
+              { id: 'c', text: '«Seguro todos hablan mal de mí en secreto.»', isStrongest: false, feedback: 'Cuando nos sentimos heridos nuestra mente inventa historias duras sin pruebas. Prueba una frase más justa contigo.' }
+            ]
+          },
+          {
+            id: 'p6',
+            context: 'Un accidente frente a otros',
+            prompt: '«Se me cayó la maqueta o la bandeja frente a todos. Qué oso, arruiné el día entero.»',
+            options: [
+              { id: 'a', text: '«Fue un accidente incómodo, pero a cualquiera le pasa. En unos minutos todo seguirá normal.»', isStrongest: true, feedback: '¡Así se fortalece el escudo! Pones el momento en su tamaño real: fue incómodo unos segundos, pero no define todo tu día.' },
+              { id: 'b', text: '«Todo el mundo se va a acordar de esto toda la vida.»', isStrongest: false, feedback: 'La vergüenza hace que un segundo parezca gigante. Cada persona sigue rápido con sus cosas. Intenta otra opción.' },
+              { id: 'c', text: '«Siempre soy torpe, nunca hago nada bien.»', isStrongest: false, feedback: 'Usar palabras como "siempre" o "nunca" te lastima sin ser verdad. Elige una frase más amable.' }
+            ]
+          },
+          {
+            id: 'p7',
+            context: 'Miedo a un reto largo',
+            prompt: '«Este libro o proyecto tiene demasiadas páginas. Mejor ni empiezo porque seguro fallo.»',
+            options: [
+              { id: 'a', text: '«Voy a fingir que no me importa para que nadie note que me da miedo.»', isStrongest: false, feedback: 'Fingir que no importa es un disfraz común cuando tenemos miedo, pero te frena. Busca una frase que te ayude a empezar.' },
+              { id: 'b', text: '«No tengo que terminarlo hoy todo junto. Solo empezaré con los primeros cinco minutos.»', isStrongest: true, feedback: '¡Brillante! Quitarle el miedo al tamaño del reto enfocándote solo en el primer paso es una gran herramienta.' },
+              { id: 'c', text: '«Los retos largos solo son para niños súper listos, no para mí.»', isStrongest: false, feedback: 'Nadie nace sabiendo hacer proyectos grandes; se aprende haciéndolos poco a poco. Prueba otra opción.' }
+            ]
+          },
+          {
+            id: 'p8',
+            context: 'Comparación con pantallas',
+            prompt: '«En internet todos los de mi edad ya hacen cosas increíbles y yo siento que no hago nada especial.»',
+            options: [
+              { id: 'a', text: '«En internet solo muestran los mejores segundos editados, no los errores. Lo que hago en mi vida real sí vale.»', isStrongest: true, feedback: '¡Súper claro! Recordar que las pantallas muestran una parte editada protege tu mente y valora tus logros reales.' },
+              { id: 'b', text: '«Voy a pasar horas viendo videos para sentirme aún peor.»', isStrongest: false, feedback: 'Notar cuando mirar pantallas te hace sentir mal ya es un gran paso; ahora busca la frase que cuida tu mente.' },
+              { id: 'c', text: '«Mi vida es aburrida comparada con la de la pantalla.»', isStrongest: false, feedback: 'Tu vida no necesita likes ni cámaras para ser valiosa. Prueba una frase que te devuelva confianza.' }
+            ]
+          },
+          {
+            id: 'p9',
+            context: 'Ir a un ritmo distinto',
+            prompt: '«Casi todo el salón terminó la actividad y yo voy a la mitad. Soy súper lento/a.»',
+            options: [
+              { id: 'a', text: '«Voy a escribir cualquier cosa rápido aunque quede mal, solo para terminar ya.»', isStrongest: false, feedback: 'Terminar primero no es premio de nada; hacerlo entendiendo vale más. Elige otra opción.' },
+              { id: 'b', text: '«Cada cerebro procesa a su ritmo. Prefiero ir paso a paso y entender lo que hago.»', isStrongest: true, feedback: '¡Exacto! Respetar tu propio ritmo demuestra seguridad y evita que te juzgues con el reloj de los demás.' },
+              { id: 'c', text: '«Algo anda mal conmigo porque no voy a la misma velocidad.»', isStrongest: false, feedback: 'No hay nada malo contigo por tomarte tu tiempo. Busca la frase que te respalda.' }
+            ]
+          },
+          {
+            id: 'p10',
+            context: 'Recibir una corrección',
+            prompt: '«Me pidieron corregir mi trabajo. Siento que todo mi esfuerzo se fue a la basura.»',
+            options: [
+              { id: 'a', text: '«Si hay que corregir algo, es porque todo lo que hice es horrible.»', isStrongest: false, feedback: 'Corregir una parte no borra lo que ya lograste con esfuerzo. Intenta otra opción.' },
+              { id: 'b', text: '«Ya me enojé, voy a arrugar la hoja y no hacer nada más.»', isStrongest: false, feedback: 'Sentir frustración es normal, pero destruir tu trabajo no cuida tu esfuerzo. Elige la frase que lo protege.' },
+              { id: 'c', text: '«Corregir es mejorar una versión que ya empecé. Mi esfuerzo sigue contando.»', isStrongest: true, feedback: '¡Gran mentalidad! Incluso los autores y científicos corrigen sus borradores muchas veces. Mejorar no borra tu esfuerzo.' }
+            ]
+          },
+          {
+            id: 'p11',
+            context: 'Perder en un juego en equipo',
+            prompt: '«Perdimos el juego después de que fallé una jugada. Todo fue mi culpa.»',
+            options: [
+              { id: 'a', text: '«Un juego lo gana o lo pierde todo el equipo en muchos momentos. Puedo aprender de esa jugada sin culparme de todo.»', isStrongest: true, feedback: '¡Muy bien! Asumir tu parte sin cargar con la culpa entera del equipo es justo y cuida tu corazón.' },
+              { id: 'b', text: '«Soy el peor jugador del mundo y nadie debería contar conmigo.»', isStrongest: false, feedback: 'Todos los jugadores del mundo fallan jugadas. Busca una frase más justa contigo.' },
+              { id: 'c', text: '«Seguro fue trampa o culpa de todos los demás menos mía.»', isStrongest: false, feedback: 'Echarle toda la culpa a otros tampoco nos deja aprender con calma. Hay una frase equilibrada que fortalece más tu escudo.' }
+            ]
+          },
+          {
+            id: 'p12',
+            context: 'Gustos diferentes',
+            prompt: '«A mí me gusta observar insectos o dibujar en paz y otros prefieren juegos ruidosos. ¿Soy raro/a?»',
+            options: [
+              { id: 'a', text: '«Tener gustos propios me hace auténtico/a, no raro/a. El mundo necesita todo tipo de intereses.»', isStrongest: true, feedback: '¡Hermosa respuesta! Tus gustos auténticos son parte de lo que te hace único/a y suficiente tal como eres.' },
+              { id: 'b', text: '«Tengo que obligarme a que me guste lo mismo que a la mayoría.»', isStrongest: false, feedback: 'Obligarte a fingir gustos que no sientes cansa mucho. Elige la opción que respeta quién eres.' },
+              { id: 'c', text: '«Mejor escondo mis cosas para que nadie sepa qué me gusta.»', isStrongest: false, feedback: 'Esconder lo que amas te quita alegría. Busca una frase que celebre tus intereses.' }
+            ]
+          },
+          {
+            id: 'p13',
+            context: 'Olvidar algo importante',
+            prompt: '«Olvidé traer mi material otra vez. Siempre soy un desastre.»',
+            options: [
+              { id: 'a', text: '«Soy despistado/a y nunca voy a cambiar.»', isStrongest: false, feedback: 'Ponerte una etiqueta fija te quita poder para mejorar. Intenta otra opción.' },
+              { id: 'b', text: '«Hoy se me olvidó algo y se siente molesto, pero puedo usar una lista o dejar la mochila lista desde la noche.»', isStrongest: true, feedback: '¡Excelente! Cambias el regaño interno por una solución práctica y realista sin tratarte mal.' },
+              { id: 'c', text: '«Voy a esconderme toda la clase para que nadie me pregunte.»', isStrongest: false, feedback: 'Esconderse agranda el problema. Busca la opción que te ayuda con calma.' }
+            ]
+          },
+          {
+            id: 'p14',
+            context: 'Necesitar ayuda',
+            prompt: '«No entiendo las instrucciones, pero si pido ayuda pensarán que no pongo atención.»',
+            options: [
+              { id: 'a', text: '«Pedir ayuda cuando algo no está claro es ser inteligente y cuidar mi aprendizaje.»', isStrongest: true, feedback: '¡Exacto! Saber cuándo levantar la mano y pedir orientación es una fortaleza enorme.' },
+              { id: 'b', text: '«Me quedo mirando la hoja en blanco esperando a que suene el timbre.»', isStrongest: false, feedback: 'Quedarte atorado/a en silencio se siente muy pesado. Mereces entender lo que haces.' },
+              { id: 'c', text: '«Debería adivinarlo solo/a sin molestar a nadie.»', isStrongest: false, feedback: 'Hacer preguntas no es molestar; para eso están tus maestros y adultos de confianza. Elige la opción que te da permiso de preguntar.' }
+            ]
+          }
+        ];
+
+        var CALM_CHALLENGES = [
+          {
+            id: 'c1',
+            context: 'Pantallas en casa',
+            prompt: 'Se acabó tu tiempo de tablet o consola justo cuando estabas a punto de pasar un nivel difícil.',
+            options: [
+              { id: 'a', text: 'Gritar "¡No es justo!" y seguir jugando a escondidas hasta que te quiten la tablet.', isStrongest: false, feedback: 'Es súper comprensible sentir coraje cuando falta poquito para pasar el nivel, pero pelear suele alargar el conflicto. Intenta otra respuesta.' },
+              { id: 'b', text: 'Soltar dos respiraciones profundas, guardar tu avance si puedes y decir: "Estaba cerca, me dio coraje parar, pero respeto el acuerdo."', isStrongest: true, feedback: '¡Respuesta con calma nivel experto! Reconoces tu emoción con honestidad y cumples el acuerdo sin pelear.' },
+              { id: 'c', text: 'Tirar la tablet en el sillón e irte a tu cuarto dando un portazo.', isStrongest: false, feedback: 'Tu cuerpo quiere descargar la molestia rápido, pero un portazo puede asustar o dañar algo. Busca una salida más serena.' }
+            ]
+          },
+          {
+            id: 'c2',
+            context: 'Tarea difícil',
+            prompt: 'Llevas 15 minutos intentando resolver una tarea y sientes ganas de llorar o romper el cuaderno.',
+            options: [
+              { id: 'a', text: 'Cerrar el cuaderno 3 minutos, tomar agua, estirar los brazos y pedirle a alguien que te explique solo el primer paso.', isStrongest: true, feedback: '¡Excelente práctica! Dar una pausa corta reinicia tu cerebro y pedir ayuda concreta funciona muchísimo.' },
+              { id: 'b', text: 'Seguir mirando la misma hoja apretando los dientes sin pedir ayuda a nadie.', isStrongest: false, feedback: 'Forzarte cuando ya estás bloqueado/a cansa más tu mente. Parar 3 minutos te ayuda a avanzar mejor.' },
+              { id: 'c', text: 'Decir "no sirvo para la escuela" y dejar la mochila aventada.', isStrongest: false, feedback: 'Un ejercicio difícil no significa que no sirvas para aprender. Elige la respuesta que te cuida.' }
+            ]
+          },
+          {
+            id: 'c3',
+            context: 'Burlas en el recreo',
+            prompt: 'Alguien se burla de tu corte de pelo, tu ropa o tu manera de hablar frente a otros niños.',
+            options: [
+              { id: 'a', text: 'Buscar algo feo de su físico para burlarte más fuerte y ver quién gana.', isStrongest: false, feedback: 'Responder con otra burla hace crecer la pelea. Prueba otra forma firme de poner límites.' },
+              { id: 'b', text: 'Mirar con firmeza y decir: "No me gusta ese comentario, respétame", alejarte hacia tus amigos o avisar a un adulto si sigue.', isStrongest: true, feedback: '¡Firme y con calma! Pones un límite claro sin rebajarte a insultar y proteges tu bienestar.' },
+              { id: 'c', text: 'Reírte fingiendo que te da risa aunque por dentro te sientas muy triste.', isStrongest: false, feedback: 'Reírse para evitar problemas te deja cargando la tristeza. Elige una opción firme.' }
+            ]
+          },
+          {
+            id: 'c4',
+            context: 'Regaño injusto en casa',
+            prompt: 'Un adulto te regaña por un desorden que tú no hiciste (o que estabas intentando limpiar).',
+            options: [
+              { id: 'a', text: 'Exhalar lento antes de responder y decir con voz clara: "Entiendo que molesta el desorden, pero quiero explicarte lo que pasó."', isStrongest: true, feedback: '¡Gran manejo! Al hablar después de exhalar, es mucho más probable que te escuchen sin gritos.' },
+              { id: 'b', text: 'Gritar más alto para defenderte diciendo que nunca te creen nada.', isStrongest: false, feedback: 'Responder gritando hace que la otra persona deje de escuchar tus razones. Prueba otra opción.' },
+              { id: 'c', text: 'Quedarte en silencio con enojo guardado todo el resto de la tarde.', isStrongest: false, feedback: 'Mereces explicar tu lado con respeto en lugar de guardarte la espinita. Intenta otra respuesta.' }
+            ]
+          },
+          {
+            id: 'c5',
+            context: 'Presión de amigos',
+            prompt: 'Tus amigos te retan a esconder la mochila de otro compañero para "reírse un rato".',
+            options: [
+              { id: 'a', text: 'Hacerlo rápido para que no piensen que eres aburrido/a.', isStrongest: false, feedback: 'Hacer algo que lastima a otro y va contra lo que crees te deja mal por dentro. Elige otra opción.' },
+              { id: 'b', text: 'Decir tranquilo/a: "No, eso no está chido para él. Mejor jugamos a otra cosa" y mantenerte firme.', isStrongest: true, feedback: '¡Tremendo superpoder! Decir que no con calma demuestra liderazgo y respeto real.' },
+              { id: 'c', text: 'Inventar que te duele la panza y salir corriendo sin decir nada.', isStrongest: false, feedback: 'Alejarte es válido si te sientes inseguro/a, pero practicar decir "no me late" fortalece todavía más tu voz.' }
+            ]
+          },
+          {
+            id: 'c6',
+            context: 'Enojo con videojuegos',
+            prompt: 'Llevas tres derrotas seguidas en un juego en línea y sientes la cara caliente y ganas de golpear la mesa.',
+            options: [
+              { id: 'a', text: 'Soltar el control 60 segundos, sacudir las manos y tomar un poco de agua antes de decidir si sigues o cambias de juego.', isStrongest: true, feedback: '¡Muy inteligente! Soltar el control un minuto evita que rompas algo o digas algo hiriente.' },
+              { id: 'b', text: 'Empezar otra partida inmediatamente cada vez más enojado/a.', isStrongest: false, feedback: 'Jugar enojado casi siempre hace que te frustres el doble. Dale a tu cuerpo un respiro primero.' },
+              { id: 'c', text: 'Escribir mensajes feos en el chat del juego para desquitarte.', isStrongest: false, feedback: 'Desquitarte con otros detrás de una pantalla hace daño real y no quita la frustración.' }
+            ]
+          },
+          {
+            id: 'c7',
+            context: 'Privacidad y cosas personales',
+            prompt: 'Tu hermano/a o primo/a agarró tus colores o juguetes favoritos sin pedirte permiso y los dejó regados.',
+            options: [
+              { id: 'a', text: 'Ir corriendo a tomar algo suyo y esconderlo por venganza.', isStrongest: false, feedback: 'La venganza solo empieza una guerra larga. Prueba otra opción.' },
+              { id: 'b', text: 'Respirar hondo y decir firme: "Estos son mis colores y no me gusta que los tomen sin permiso. Ayúdame a recogerlos."', isStrongest: true, feedback: '¡Excelente! Defiendes tus límites con claridad y pides reparación sin necesidad de pelear.' },
+              { id: 'c', text: 'Recoger todo llorando en silencio para no hacer problema.', isStrongest: false, feedback: 'Tus cosas y tus límites también importan. Puedes expresar tu molestia con respeto.' }
+            ]
+          },
+          {
+            id: 'c8',
+            context: 'Nervios antes de exponer',
+            prompt: 'En cinco minutos te toca pasar al frente en la escuela y sientes el corazón latiendo muy rápido.',
+            options: [
+              { id: 'a', text: 'Poner los pies firmes en el piso, hacer 3 respiraciones lentas y recordar: "No tiene que salir perfecto, solo contar lo que preparé."', isStrongest: true, feedback: '¡Buenísima técnica! Apoyar bien los pies y soltar la perfección calma al cuerpo.' },
+              { id: 'b', text: 'Repetirte en la cabeza "seguro se me va a olvidar todo, qué miedo".', isStrongest: false, feedback: 'Repetir que todo saldrá mal acelera más tu corazón. Busca la opción que te ancla.' },
+              { id: 'c', text: 'Leer tus tarjetas a toda velocidad mirando al piso para acabar en 10 segundos.', isStrongest: false, feedback: 'Respirar un segundo antes te da el control de tu voz. Elige la respuesta con calma.' }
+            ]
+          },
+          {
+            id: 'c9',
+            context: 'Chantaje entre amigos',
+            prompt: 'Un compañero te dice: "Si no me pasas la respuesta o no me prestas tu lunch, ya no voy a ser tu amigo."',
+            options: [
+              { id: 'a', text: 'Dárselo rápido aunque te quedes con hambre o en problemas, con tal de no quedarte solo/a.', isStrongest: false, feedback: 'Una amistad de verdad no te pide cosas injustas ni te amenaza. Prueba otra respuesta.' },
+              { id: 'b', text: 'Decir tranquilo/a: "Eso no es justo. Si quieres ser mi amigo, no me pongas condiciones" y buscar a alguien de confianza.', isStrongest: true, feedback: '¡Puro valor! Reconoces que la amistad real se basa en respeto, no en amenazas.' },
+              { id: 'c', text: 'Empujarlo para demostrar que no te dejas mandar.', isStrongest: false, feedback: 'Usar fuerza física te mete en problemas innecesarios. Tu voz firme es más poderosa.' }
+            ]
+          },
+          {
+            id: 'c10',
+            context: 'Cansancio al final del día',
+            prompt: 'Estás muy cansado/a después de la escuela y todavía tienes que recoger tu mochila y ropa antes de descansar.',
+            options: [
+              { id: 'a', text: 'Poner música tranquila o un reto de 3 minutos para guardar solo lo básico hoy y descansar bien.', isStrongest: true, feedback: '¡Qué práctica tan buena! Hacerlo ligero con un tiempo corto te ayuda a cumplir y descansar en paz.' },
+              { id: 'b', text: 'Tirar todo debajo de la cama para que parezca limpio y luego olvidar dónde quedó.', isStrongest: false, feedback: 'Mañana temprano te estresarás buscando tus cosas. Elige otra opción.' },
+              { id: 'c', text: 'Quejarte media hora acostado/a sintiendo que todo es horrible.', isStrongest: false, feedback: 'Quejarnos media hora gasta más energía que hacerlo en 3 minutos. Prueba una solución más ligera.' }
+            ]
+          },
+          {
+            id: 'c11',
+            context: 'Gritos en educación física',
+            prompt: 'Durante un partido escolar fallas un pase y un compañero te grita frente a todos.',
+            options: [
+              { id: 'a', text: 'Salirte del juego enojado/a y no volver a jugar nunca más.', isStrongest: false, feedback: 'No dejes que un grito te quite el gusto de jugar. Hay una respuesta mejor.' },
+              { id: 'b', text: 'Responder con calma: "Estoy jugando lo mejor que puedo. No me grites, dime cómo nos organizamos mejor."', isStrongest: true, feedback: '¡Excelente límite! Frenas el trato grosero con respeto y enfocas al equipo en colaborar.' },
+              { id: 'c', text: 'Gritarle de regreso que él también falló hace rato.', isStrongest: false, feedback: 'Devolver el grito convierte el partido en pleito. Prueba la respuesta que mantiene la calma.' }
+            ]
+          },
+          {
+            id: 'c12',
+            context: 'Cuando te dicen "no"',
+            prompt: 'Pediste algo que querías mucho (un juguete, permiso o dulce) y tus papás te dijeron que hoy no se puede.',
+            options: [
+              { id: 'a', text: 'Hacer mala cara toda la salida y decir que nadie te quiere.', isStrongest: false, feedback: 'Un "no" a algo material no significa que no te quieran. Elige otra opción.' },
+              { id: 'b', text: 'Decir con sinceridad: "Me puse triste porque me daba mucha ilusión, pero lo entiendo" y buscar qué sí pueden disfrutar hoy.', isStrongest: true, feedback: '¡Madurez total! Expresas tu tristeza sin berrinche y abres espacio para disfrutar tu día.' },
+              { id: 'c', text: 'Insistir 20 veces seguidas esperando a que se cansen y digan que sí.', isStrongest: false, feedback: 'Insistir sin parar genera más tensión en casa. Prueba expresar cómo te sientes con calma.' }
+            ]
+          },
+          {
+            id: 'c13',
+            context: 'Mucho ruido en el salón',
+            prompt: 'Hay muchísimo ruido en el salón y necesitas concentrarte para terminar un dibujo o lectura.',
+            options: [
+              { id: 'a', text: 'Taparte los oídos un momento para respirar, pedir amablemente bajar un poco la voz a quien está cerca o preguntar si puedes moverte de lugar.', isStrongest: true, feedback: '¡Muy práctica! Cuidas tus sentidos sin explotar contra todos y buscas soluciones concretas.' },
+              { id: 'b', text: 'Gritar "¡Cállense todos!" con toda tu fuerza.', isStrongest: false, feedback: 'Gritar más fuerte solo agrega más ruido al salón. Busca una estrategia más efectiva.' },
+              { id: 'c', text: 'Dejar el trabajo sin hacer y cruzar los brazos molesto/a.', isStrongest: false, feedback: 'Rendirse ante el ruido te deja con el trabajo pendiente después. Hay formas tranquilas de resolverlo.' }
+            ]
+          },
+          {
+            id: 'c14',
+            context: 'Comparaciones de adultos',
+            prompt: 'Un familiar dice frente a ti: "¿Por qué no eres tan tranquilo o tan bueno en esto como tu primo?"',
+            options: [
+              { id: 'a', text: 'Creerle que tienes algo malo y pasar el día sintiendo envidia de tu primo.', isStrongest: false, feedback: 'Tú y tu primo tienen talentos distintos. No tienes que competir para valer.' },
+              { id: 'b', text: 'Recordar por dentro tus propias fortalezas y responder con respeto: "Cada quien es bueno en cosas distintas, a mí me gusta cómo soy."', isStrongest: true, feedback: '¡Escudo invencible! Proteges tu identidad con educación, sin pelear ni cargar comparaciones injustas.' },
+              { id: 'c', text: 'Contestar de mala gana para ofender a tu primo.', isStrongest: false, feedback: 'Defender tu valor sin atacar a otros muestra mucha más fuerza.' }
+            ]
+          }
+        ];
+
+        var SUPERPOWERS = [
+          { id: 'sp1', label: 'Sé pedir ayuda cuando la necesito' },
+          { id: 'sp2', label: 'Escucho con atención a los demás' },
+          { id: 'sp3', label: 'Vuelvo a intentarlo aunque cueste' },
+          { id: 'sp4', label: 'Hago reír a las personas que quiero' },
+          { id: 'sp5', label: 'Digo lo que siento con respeto' },
+          { id: 'sp6', label: 'Tengo ideas creativas y originales' },
+          { id: 'sp7', label: 'Cuido a los animales y la naturaleza' },
+          { id: 'sp8', label: 'Puedo hacer una pausa para calmarme' },
+          { id: 'sp9', label: 'Aprendo cosas nuevas de mis errores' },
+          { id: 'sp10', label: 'Sé decir que no cuando algo no me late' },
+          { id: 'sp11', label: 'Soy buen amigo o buena amiga' },
+          { id: 'sp12', label: 'Soy paciente conmigo cuando practico' },
+          { id: 'sp13', label: 'Comparto y trabajo bien en equipo' },
+          { id: 'sp14', label: 'Observo detalles que otros no ven' },
+          { id: 'sp15', label: 'Cumplo mis acuerdos con honestidad' }
+        ];
+
+        var BADGES = [
+          { id: 'primer_paso', title: 'Primer Paso', description: 'Completa tu primer reto en cualquier juego.', bg: 'var(--warm-soft)' },
+          { id: 'mente_amable', title: 'Mente Amable', description: 'Transforma 3 frases difíciles en Cambia la Frase.', bg: 'var(--accent-soft)' },
+          { id: 'maestro_calma', title: 'Respuesta Serena', description: 'Resuelve 3 situaciones en Respuesta con Calma.', bg: 'var(--mint-bg)' },
+          { id: 'respiracion_ninja', title: 'Respiración Ninja', description: 'Completa una Pausa de 60 Segundos.', bg: 'var(--lavender-soft)' },
+          { id: 'creador_orgullo', title: 'Orgullo Real', description: 'Arma tu Tarjeta de Orgullo con 3 o más superpoderes.', bg: 'var(--coral-soft)' },
+          { id: 'escudo_completo', title: 'Escudo Brillante', description: 'Reúne 10 estrellas en tu escudo.', bg: 'var(--warm-soft)' }
+        ];
+
+        var NAV_ITEMS = [
+          { id: 'escudo', label: 'Inicio', shortLabel: 'Inicio' },
+          { id: 'frase', label: 'Cambia la Frase', shortLabel: 'Frase' },
+          { id: 'calma', label: 'Con Calma', shortLabel: 'Calma' },
+          { id: 'superpoderes', label: 'Superpoderes', shortLabel: 'Poderes' },
+          { id: 'pausa', label: 'Pausa 60s', shortLabel: 'Pausa' }
+        ];
+
+        var DEFAULT_STATE = {
+          theme: 'bosque',
+          mood: null,
+          stars: 0,
+          phraseCompletedCount: 0,
+          calmCompletedCount: 0,
+          pausesCompleted: 0,
+          selectedPowerIds: [],
+          customPowers: [],
+          kidName: ''
+        };
+
+        var state = loadState();
+        var activeTab = 'escudo';
+        var confirmReset = false;
+
+        var decks = {
+          frase: buildDeck(PHRASE_CHALLENGES),
+          calma: buildDeck(CALM_CHALLENGES)
+        };
+        var indices = { frase: 0, calma: 0 };
+        var currentOptions = {
+          frase: shuffleArray(decks.frase[0].options),
+          calma: shuffleArray(decks.calma[0].options)
+        };
+        var roundTried = [];
+        var roundFeedback = null;
+        var roundSolved = false;
+
+        var secondsLeft = 60;
+        var timerRunning = false;
+        var timerJustFinished = false;
+        var timerId = null;
+
+        function loadState() {
+          try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) return Object.assign({}, DEFAULT_STATE);
+            var parsed = JSON.parse(raw);
+            return {
+              theme: parsed.theme === 'bosque' || parsed.theme === 'atardecer' || parsed.theme === 'estelar' ? parsed.theme : 'bosque',
+              mood: parsed.mood === 'enojo' || parsed.mood === 'duda' || parsed.mood === 'tranquilo' || parsed.mood === 'reto' ? parsed.mood : null,
+              stars: typeof parsed.stars === 'number' && parsed.stars >= 0 ? parsed.stars : 0,
+              phraseCompletedCount: typeof parsed.phraseCompletedCount === 'number' ? parsed.phraseCompletedCount : 0,
+              calmCompletedCount: typeof parsed.calmCompletedCount === 'number' ? parsed.calmCompletedCount : 0,
+              pausesCompleted: typeof parsed.pausesCompleted === 'number' ? parsed.pausesCompleted : 0,
+              selectedPowerIds: Array.isArray(parsed.selectedPowerIds) ? parsed.selectedPowerIds : [],
+              customPowers: Array.isArray(parsed.customPowers) ? parsed.customPowers : [],
+              kidName: typeof parsed.kidName === 'string' ? parsed.kidName : ''
+            };
+          } catch (e) {
+            return Object.assign({}, DEFAULT_STATE);
+          }
+        }
+
+        function saveState() {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function shuffleArray(list) {
+          var copy = list.slice();
+          for (var i = copy.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+          }
+          return copy;
+        }
+
+        function buildDeck(items, avoidId) {
+          var shuffled = shuffleArray(items);
+          if (avoidId && shuffled.length > 1 && shuffled[0].id === avoidId) {
+            var swapIdx = 1 + Math.floor(Math.random() * (shuffled.length - 1));
+            var tmp = shuffled[0];
+            shuffled[0] = shuffled[swapIdx];
+            shuffled[swapIdx] = tmp;
+          }
+          return shuffled;
+        }
+
+        function getShieldStage(stars) {
+          if (stars >= 12) return { level: 6, title: 'Escudo Soy Suficiente Completo', next: null };
+          if (stars >= 9) return { level: 5, title: 'Escudo Constelación', next: 12 };
+          if (stars >= 6) return { level: 4, title: 'Escudo Valiente', next: 9 };
+          if (stars >= 4) return { level: 3, title: 'Escudo Equilibrado', next: 6 };
+          if (stars >= 2) return { level: 2, title: 'Escudo Reforzado', next: 4 };
+          return { level: 1, title: 'Semilla de Escudo', next: 2 };
+        }
+
+        function getUnlockedBadgeIds() {
+          var list = [];
+          if (state.phraseCompletedCount + state.calmCompletedCount >= 1) list.push('primer_paso');
+          if (state.phraseCompletedCount >= 3) list.push('mente_amable');
+          if (state.calmCompletedCount >= 3) list.push('maestro_calma');
+          if (state.pausesCompleted >= 1) list.push('respiracion_ninja');
+          if (state.selectedPowerIds.length + state.customPowers.length >= 3) list.push('creador_orgullo');
+          if (state.stars >= 10) list.push('escudo_completo');
+          return list;
+        }
+
+        function iconSvg(name, size) {
+          var s = size || 20;
+          if (name === 'escudo') return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+          if (name === 'frase') return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+          if (name === 'calma') return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+          if (name === 'superpoderes') return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+          if (name === 'pausa') return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>';
+          if (name === 'lock') return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+        }
+
+        function renderShieldSvg(stars) {
+          return (
+            '<svg viewBox="0 0 240 270" width="100%" height="100%" role="img" aria-label="Escudo con ' + stars + ' estrellas">' +
+            '<defs>' +
+            '<radialGradient id="shieldAura" cx="50%" cy="46%" r="54%">' +
+            '<stop offset="0%" stop-color="var(--warm-fill)" stop-opacity="0.38" />' +
+            '<stop offset="65%" stop-color="var(--shield-core)" stop-opacity="0.18" />' +
+            '<stop offset="100%" stop-color="var(--shield-core)" stop-opacity="0" />' +
+            '</radialGradient>' +
+            '<linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="var(--shield-rim)" stop-opacity="0.18" />' +
+            '<stop offset="100%" stop-color="var(--shield-core)" stop-opacity="0.22" />' +
+            '</linearGradient>' +
+            '</defs>' +
+            (stars >= 12
+              ? '<circle cx="120" cy="135" r="114" fill="url(#shieldAura)" />' +
+                '<g stroke="var(--warm-fill)" stroke-width="3.5" stroke-linecap="round" opacity="0.9">' +
+                '<line x1="120" y1="8" x2="120" y2="22" /><line x1="54" y1="26" x2="64" y2="39" /><line x1="186" y1="26" x2="176" y2="39" />' +
+                '<line x1="18" y1="90" x2="34" y2="96" /><line x1="222" y1="90" x2="206" y2="96" />' +
+                '<line x1="26" y1="164" x2="42" y2="155" /><line x1="214" y1="164" x2="198" y2="155" /></g>'
+              : '') +
+            (stars >= 9
+              ? '<path d="M82 44 L93 22 L110 36 L120 15 L130 36 L147 22 L158 44 Z" fill="var(--warm-fill)" stroke="var(--shield-rim)" stroke-width="3" stroke-linejoin="round" />' +
+                '<circle cx="120" cy="14" r="4" fill="var(--shield-heart)" /><circle cx="93" cy="21" r="3.2" fill="var(--shield-rim)" /><circle cx="147" cy="21" r="3.2" fill="var(--shield-rim)" />'
+              : '') +
+            '<path d="M120 38 L196 64 V134 C196 186 163 222 120 244 C77 222 44 186 44 134 V64 Z" fill="var(--bg-surface)" stroke="var(--shield-rim)" stroke-width="5" stroke-linejoin="round" />' +
+            '<path d="M120 45 L189 69 V134 C189 180 158 214 120 235 C82 214 51 180 51 134 V69 Z" fill="url(#shieldGrad)" />' +
+            (stars >= 2
+              ? '<path d="M120 55 L178 75 V133 C178 174 152 203 120 221 C88 203 62 174 62 133 V75 Z" fill="none" stroke="var(--shield-core)" stroke-width="3.2" stroke-linejoin="round" />' +
+                '<circle cx="68" cy="80" r="4" fill="var(--warm-fill)" stroke="var(--shield-rim)" stroke-width="1.5" />' +
+                '<circle cx="172" cy="80" r="4" fill="var(--warm-fill)" stroke="var(--shield-rim)" stroke-width="1.5" />' +
+                '<circle cx="120" cy="60" r="4" fill="var(--warm-fill)" stroke="var(--shield-rim)" stroke-width="1.5" />' +
+                '<circle cx="120" cy="213" r="4" fill="var(--warm-fill)" stroke="var(--shield-rim)" stroke-width="1.5" />'
+              : '') +
+            (stars >= 6
+              ? '<g stroke="var(--shield-rim)" stroke-width="3.2" stroke-linecap="round" fill="none">' +
+                '<path d="M67 116 Q84 108 97 121" /><path d="M67 132 Q84 126 95 134" /><path d="M72 148 Q86 143 97 147" />' +
+                '<path d="M173 116 Q156 108 143 121" /><path d="M173 132 Q156 126 145 134" /><path d="M168 148 Q154 143 143 147" /></g>'
+              : '') +
+            (stars >= 4
+              ? '<circle cx="120" cy="132" r="27" fill="var(--bg-surface)" stroke="var(--shield-rim)" stroke-width="3" />' +
+                '<path d="M120 147 C120 147 101 135 101 122 C101 116 106 111 112 111 C116 111 118.5 113.5 120 116.5 C121.5 113.5 124 111 128 111 C134 111 139 116 139 122 C139 135 120 147 120 147 Z" fill="var(--shield-heart)" />'
+              : '<circle cx="120" cy="132" r="20" fill="var(--warm-soft)" stroke="var(--warm-fill)" stroke-width="2.5" />' +
+                '<path d="M120 119 L124 128 L133 132 L124 136 L120 145 L116 136 L107 132 L116 128 Z" fill="var(--warm-fill)" />') +
+            (stars >= 9
+              ? '<g fill="var(--warm-fill)">' +
+                '<path d="M88 85 L90.5 91 L96 93.5 L90.5 96 L88 102 L85.5 96 L80 93.5 L85.5 91 Z" />' +
+                '<path d="M152 85 L154.5 91 L160 93.5 L154.5 96 L152 102 L149.5 96 L144 93.5 L149.5 91 Z" />' +
+                '<path d="M94 175 L96 180 L101 182 L96 184 L94 189 L92 184 L87 182 L92 180 Z" />' +
+                '<path d="M146 175 L148 180 L153 182 L148 184 L146 189 L144 184 L139 182 L144 180 Z" /></g>'
+              : '') +
+            (stars >= 12
+              ? '<rect x="52" y="224" width="136" height="28" rx="10" fill="var(--accent)" stroke="var(--bg-surface)" stroke-width="2.5" />' +
+                '<text x="120" y="242" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700" letter-spacing="0.8" font-family="Outfit, Plus Jakarta Sans, sans-serif">SOY SUFICIENTE</text>'
+              : '') +
+            '</svg>'
+          );
+        }
+
+        function setTab(tab) {
+          if (tab !== activeTab) {
+            roundTried = [];
+            roundFeedback = null;
+            roundSolved = false;
+          }
+          activeTab = tab;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getBreathInfo() {
+          if (!timerRunning && secondsLeft === 60) {
+            return { label: 'Listo para empezar', hint: 'Acomoda tu espalda y toca el botón Iniciar pausa.', scale: 0.82, bg: 'var(--lavender-soft)' };
+          }
+          if (secondsLeft === 0) {
+            return { label: '¡Muy bien! Pausa lista', hint: 'Siente cómo tu cuerpo está más tranquilo ahora.', scale: 0.94, bg: 'var(--mint-bg)' };
+          }
+          var cycleSec = (60 - secondsLeft) % 10;
+          if (cycleSec < 4) {
+            return { label: 'Inhala despacio', hint: 'Toma aire suave por la nariz como inflando un globo.', scale: 1.08, bg: 'var(--accent-soft)' };
+          }
+          if (cycleSec < 6) {
+            return { label: 'Sostén un poquito', hint: 'Relaja los hombros y la cara.', scale: 1.08, bg: 'var(--lavender-soft)' };
+          }
+          return { label: 'Exhala lento', hint: 'Suelta el aire despacito por la boca.', scale: 0.76, bg: 'var(--mint-bg)' };
+        }
+
+        function renderNavs() {
+          var dNav = document.getElementById('desktopNav');
+          dNav.innerHTML = NAV_ITEMS.map(function (item) {
+            return '<button type="button" class="desktop-nav-btn ' + (activeTab === item.id ? 'active' : '') + '" data-nav="' + item.id + '">' + item.label + '</button>';
+          }).join('');
+
+          var mNav = document.getElementById('mobileNav');
+          mNav.innerHTML = NAV_ITEMS.map(function (item) {
+            return '<button type="button" class="mobile-nav-btn ' + (activeTab === item.id ? 'active' : '') + '" data-nav="' + item.id + '">' + iconSvg(item.id, 19) + '<span>' + item.shortLabel + '</span></button>';
+          }).join('');
+
+          document.querySelectorAll('[data-nav]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              setTab(btn.getAttribute('data-nav'));
+            });
+          });
+        }
+
+        function renderHome(root, stage, unlocked) {
+          var progressPct = Math.min(100, Math.max(8, Math.round((state.stars / 12) * 100)));
+          var activeMood = MOODS.find(function (m) { return m.id === state.mood; });
+
+          root.innerHTML =
+            '<div class="home-grid">' +
+              '<section class="surface-card shield-box">' +
+                '<p style="font-size:0.76rem;font-weight:700;color:var(--text-secondary)">Kit Soy suficiente y Aprender a quererme</p>' +
+                '<div class="shield-svg-wrap">' + renderShieldSvg(state.stars) + '</div>' +
+                '<p class="font-display" style="font-size:1.25rem;font-weight:700;margin-top:6px">' + stage.title + '</p>' +
+                '<p style="font-size:0.88rem;font-weight:700;color:var(--accent-text);margin-top:2px">Nivel ' + stage.level + ' de 6 · ' + state.stars + ' ' + (state.stars === 1 ? 'estrella' : 'estrellas') + '</p>' +
+                '<div class="progress-track"><div class="progress-fill" style="width:' + progressPct + '%"></div></div>' +
+                '<p style="font-size:0.78rem;color:var(--text-secondary)">' +
+                  (stage.next !== null
+                    ? 'Te faltan ' + (stage.next - state.stars) + ' ' + (stage.next - state.stars === 1 ? 'estrella' : 'estrellas') + ' para el siguiente detalle'
+                    : '¡Tu escudo tiene todos sus detalles encendidos!') +
+                '</p>' +
+                '<div style="width:100%;margin-top:18px;padding-top:14px;border-top:2px solid var(--border-color)">' +
+                  '<p style="font-size:0.76rem;font-weight:700;color:var(--text-secondary)">Elige tus colores favoritos:</p>' +
+                  '<div class="theme-grid">' +
+                    THEMES.map(function (t) {
+                      return '<button type="button" class="theme-btn ' + (state.theme === t.id ? 'active' : '') + '" data-theme-id="' + t.id + '">' +
+                        '<div class="swatch-pair"><span class="swatch-dot" style="background:' + t.c1 + '"></span><span class="swatch-dot" style="background:' + t.c2 + '"></span></div>' +
+                        '<span>' + t.name + '</span></button>';
+                    }).join('') +
+                  '</div>' +
+                '</div>' +
+              '</section>' +
+              '<div class="home-right">' +
+                '<section class="surface-card">' +
+                  '<h2 style="font-size:1.2rem;font-weight:700">Paso 1: ¿Cómo llegas hoy?</h2>' +
+                  '<p style="font-size:0.88rem;color:var(--text-secondary);margin-top:2px">Toca cómo te sientes ahorita:</p>' +
+                  '<div class="mood-grid">' +
+                    MOODS.map(function (m) {
+                      var sel = state.mood === m.id;
+                      return '<button type="button" class="mood-btn" data-mood-id="' + m.id + '" style="background:' + (sel ? 'var(--accent)' : m.bg) + ';color:' + (sel ? '#ffffff' : m.fg) + ';border-color:' + (sel ? 'var(--accent)' : 'transparent') + '">' +
+                        '<span style="font-size:1.3rem;line-height:1">' + m.emoji + '</span><span>' + m.label + '</span></button>';
+                    }).join('') +
+                  '</div>' +
+                  (activeMood
+                    ? '<div style="margin-top:14px;padding:14px;border-radius:16px;background:var(--accent-soft);border:2px solid var(--accent)">' +
+                        '<p style="font-size:0.94rem;font-weight:600">' + activeMood.empathy + '</p>' +
+                        '<button type="button" class="btn btn-primary" id="moodGoBtn" style="margin-top:10px">' + activeMood.suggestedLabel + ' →</button>' +
+                      '</div>'
+                    : '') +
+                '</section>' +
+                '<section class="surface-card">' +
+                  '<h2 style="font-size:1.2rem;font-weight:700">Paso 2: Elige un juego o actividad</h2>' +
+                  '<p style="font-size:0.88rem;color:var(--text-secondary);margin-top:2px">Aquí nunca pierdes vidas. Cada reto suma estrellas a tu escudo.</p>' +
+                  '<div class="activity-grid">' +
+                    '<button type="button" class="activity-card" data-go="frase" style="background:var(--accent-soft);border-color:var(--accent)">' +
+                      '<span class="activity-icon" style="background:var(--accent)">' + iconSvg('frase', 20) + '</span>' +
+                      '<div><p class="font-display" style="font-weight:700;font-size:1rem">Cambia la Frase</p><p style="font-size:0.78rem;color:var(--text-secondary)">Pensamientos más amables</p></div>' +
+                    '</button>' +
+                    '<button type="button" class="activity-card" data-go="calma" style="background:var(--mint-bg);border-color:var(--mint-border)">' +
+                      '<span class="activity-icon" style="background:var(--mint-text)">' + iconSvg('calma', 20) + '</span>' +
+                      '<div><p class="font-display" style="font-weight:700;font-size:1rem">Respuesta con Calma</p><p style="font-size:0.78rem;color:var(--text-secondary)">Casa, escuela y pantallas</p></div>' +
+                    '</button>' +
+                    '<button type="button" class="activity-card" data-go="superpoderes" style="background:var(--warm-soft);border-color:var(--warm-border)">' +
+                      '<span class="activity-icon" style="background:var(--warm-fill)">' + iconSvg('superpoderes', 20) + '</span>' +
+                      '<div><p class="font-display" style="font-weight:700;font-size:1rem">Mis Superpoderes</p><p style="font-size:0.78rem;color:var(--text-secondary)">Crea tu Tarjeta de Orgullo</p></div>' +
+                    '</button>' +
+                    '<button type="button" class="activity-card" data-go="pausa" style="background:var(--lavender-soft);border-color:var(--border-color)">' +
+                      '<span class="activity-icon" style="background:var(--lavender-text)">' + iconSvg('pausa', 20) + '</span>' +
+                      '<div><p class="font-display" style="font-weight:700;font-size:1rem">Pausa de 60 Segundos</p><p style="font-size:0.78rem;color:var(--text-secondary)">Respira y suelta tensión</p></div>' +
+                    '</button>' +
+                  '</div>' +
+                '</section>' +
+              '</div>' +
+            '</div>' +
+            '<section class="surface-card" style="margin-top:20px">' +
+              '<div style="display:flex;justify-content:space-between;align-items:baseline">' +
+                '<h2 style="font-size:1.2rem;font-weight:700">Mis 6 Insignias</h2>' +
+                '<span style="font-size:0.9rem;font-weight:700;color:var(--accent-text)">' + unlocked.length + ' / 6</span>' +
+              '</div>' +
+              '<div class="badges-grid">' +
+                BADGES.map(function (b) {
+                  var u = unlocked.indexOf(b.id) >= 0;
+                  return '<div class="badge-card ' + (u ? 'unlocked' : '') + '" style="' + (u ? 'background:' + b.bg : '') + '">' +
+                    '<div class="badge-icon" style="background:' + (u ? 'var(--accent)' : 'var(--bg-subtle)') + ';color:' + (u ? '#ffffff' : 'var(--text-secondary)') + '">' + (u ? iconSvg('superpoderes', 18) : iconSvg('lock', 17)) + '</div>' +
+                    '<div><p class="font-display" style="font-weight:700;font-size:0.92rem">' + b.title + '</p><p style="font-size:0.78rem;color:var(--text-secondary)">' + b.description + '</p></div>' +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+            '</section>' +
+            '<section class="surface-card footer-bar" style="margin-top:20px">' +
+              '<p style="font-size:0.78rem;color:var(--text-secondary)">Tu progreso se guarda automáticamente en este dispositivo.</p>' +
+              (confirmReset
+                ? '<div style="display:flex;gap:8px"><button type="button" class="btn btn-primary" id="confirmResetBtn">Sí, empezar de cero</button><button type="button" class="btn" id="cancelResetBtn">Cancelar</button></div>'
+                : '<button type="button" class="btn" id="askResetBtn" style="font-size:0.8rem;min-height:38px">Reiniciar progreso</button>') +
+            '</section>';
+
+          root.querySelectorAll('[data-theme-id]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.theme = btn.getAttribute('data-theme-id');
+              saveState();
+              render();
+            });
+          });
+          root.querySelectorAll('[data-mood-id]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.mood = btn.getAttribute('data-mood-id');
+              saveState();
+              render();
+            });
+          });
+          var moodGoBtn = document.getElementById('moodGoBtn');
+          if (moodGoBtn && activeMood) {
+            moodGoBtn.addEventListener('click', function () {
+              setTab(activeMood.suggestedTab);
+            });
+          }
+          root.querySelectorAll('[data-go]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              setTab(btn.getAttribute('data-go'));
+            });
+          });
+          var askResetBtn = document.getElementById('askResetBtn');
+          if (askResetBtn) askResetBtn.addEventListener('click', function () { confirmReset = true; render(); });
+          var cancelResetBtn = document.getElementById('cancelResetBtn');
+          if (cancelResetBtn) cancelResetBtn.addEventListener('click', function () { confirmReset = false; render(); });
+          var confirmResetBtn = document.getElementById('confirmResetBtn');
+          if (confirmResetBtn) {
+            confirmResetBtn.addEventListener('click', function () {
+              var keepTheme = state.theme;
+              state = Object.assign({}, DEFAULT_STATE, { theme: keepTheme });
+              confirmReset = false;
+              saveState();
+              render();
+            });
+          }
+        }
+
+        function renderChallenge(root, key, stage, unlocked) {
+          var item = decks[key][indices[key]];
+          var opts = currentOptions[key];
+          var letters = ['A', 'B', 'C'];
+          var completed = key === 'frase' ? state.phraseCompletedCount : state.calmCompletedCount;
+
+          root.innerHTML =
+            '<div class="focus-stage">' +
+              '<div class="focus-topbar">' +
+                '<button type="button" class="btn" id="backHomeBtn">← Volver a Mi Escudo</button>' +
+                '<div style="padding:8px 14px;border-radius:14px;background:var(--bg-surface);border:2px solid var(--border-color);font-size:0.85rem;font-weight:700;color:var(--accent-text)">Nivel ' + stage.level + ' · ' + unlocked.length + '/6 insignias</div>' +
+              '</div>' +
+              '<section class="surface-card">' +
+                '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--border-color)">' +
+                  '<div>' +
+                    '<h2 style="font-size:1.5rem;font-weight:700">' + (key === 'frase' ? 'Cambia la Frase' : 'Respuesta con Calma') + '</h2>' +
+                    '<p style="font-size:0.9rem;color:var(--text-secondary);margin-top:4px">' + (key === 'frase' ? 'Elige la frase que fortalece más tu escudo.' : '¿Qué harías para cuidar tu calma y tus límites?') + '</p>' +
+                  '</div>' +
+                  '<div style="background:var(--warm-soft);padding:8px 14px;border-radius:14px;text-align:center;flex-shrink:0">' +
+                    '<div style="font-size:0.7rem;font-weight:700;color:var(--warm)">Logrados</div>' +
+                    '<div class="font-display" style="font-size:1.25rem;font-weight:700">' + completed + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px">' +
+                  '<span style="font-size:0.85rem;font-weight:700;color:var(--accent-text)">Situación: ' + item.context + '</span>' +
+                  '<button type="button" class="btn" id="changeCardBtn" style="min-height:38px;padding:6px 12px;font-size:0.78rem;background:var(--bg-subtle)">Cambiar tarjeta</button>' +
+                '</div>' +
+                '<div class="prompt-box" style="background:' + (key === 'frase' ? 'var(--accent-soft)' : 'var(--mint-bg)') + ';border-color:' + (key === 'frase' ? 'var(--border-color)' : 'var(--mint-border)') + '">' +
+                  '<p class="font-display" style="font-size:1.18rem;font-weight:700;line-height:1.35">' + item.prompt + '</p>' +
+                '</div>' +
+                '<p style="font-size:0.9rem;font-weight:700;margin-top:18px">' + (key === 'frase' ? 'Toca la frase que hace más fuerte tu escudo:' : 'Toca la respuesta con calma:') + '</p>' +
+                '<div class="options-list">' +
+                  opts.map(function (o, idx) {
+                    var tried = roundTried.indexOf(o.id) >= 0;
+                    var isWin = roundSolved && o.isStrongest;
+                    var isRetry = tried && !o.isStrongest;
+                    var bg = isWin ? 'var(--mint-bg)' : isRetry ? 'var(--warm-soft)' : 'var(--bg-surface)';
+                    var bd = isWin ? 'var(--mint-border)' : isRetry ? 'var(--warm-border)' : 'var(--border-color)';
+                    var badgeBg = isWin ? 'var(--mint-text)' : isRetry ? 'var(--warm-fill)' : 'var(--accent)';
+                    var opacity = roundSolved && !o.isStrongest ? '0.55' : '1';
+                    return '<button type="button" class="option-btn" data-opt-id="' + o.id + '" ' + (roundSolved && !o.isStrongest ? 'disabled' : '') + ' style="background:' + bg + ';border-color:' + bd + ';opacity:' + opacity + '">' +
+                      '<span class="option-letter" style="background:' + badgeBg + '">' + (isWin ? '✓' : letters[idx]) + '</span>' +
+                      '<span>' + o.text + '</span></button>';
+                  }).join('') +
+                '</div>' +
+                (roundFeedback
+                  ? '<div class="feedback-box" style="background:' + (roundFeedback.isStrongest ? 'var(--mint-bg)' : 'var(--warm-soft)') + ';border-color:' + (roundFeedback.isStrongest ? 'var(--mint-border)' : 'var(--warm-border)') + '">' +
+                      '<span class="option-letter" style="background:' + (roundFeedback.isStrongest ? 'var(--mint-text)' : 'var(--warm-fill)') + '">' + (roundFeedback.isStrongest ? '★' : '✦') + '</span>' +
+                      '<div style="flex:1">' +
+                        '<p style="font-weight:700;font-size:1rem">' + (roundFeedback.isStrongest ? '¡Súper! Ganaste +1 estrella para tu escudo' : 'Buen intento — prueba otra opción') + '</p>' +
+                        '<p style="font-size:0.94rem;margin-top:4px">' + roundFeedback.feedback + '</p>' +
+                        (roundSolved ? '<button type="button" class="btn btn-primary" id="nextRoundBtn" style="margin-top:12px">Siguiente situación →</button>' : '') +
+                      '</div>' +
+                    '</div>'
+                  : '') +
+              '</section>' +
+            '</div>';
+
+          document.getElementById('backHomeBtn').addEventListener('click', function () { setTab('escudo'); });
+          function advanceRound() {
+            var curId = item.id;
+            if (indices[key] + 1 < decks[key].length) {
+              indices[key] += 1;
+            } else {
+              var src = key === 'frase' ? PHRASE_CHALLENGES : CALM_CHALLENGES;
+              decks[key] = buildDeck(src, curId);
+              indices[key] = 0;
+            }
+            currentOptions[key] = shuffleArray(decks[key][indices[key]].options);
+            roundTried = [];
+            roundFeedback = null;
+            roundSolved = false;
+            render();
+          }
+          document.getElementById('changeCardBtn').addEventListener('click', advanceRound);
+          var nextBtn = document.getElementById('nextRoundBtn');
+          if (nextBtn) nextBtn.addEventListener('click', advanceRound);
+
+          root.querySelectorAll('[data-opt-id]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              if (roundSolved) return;
+              var oid = btn.getAttribute('data-opt-id');
+              var chosen = opts.find(function (o) { return o.id === oid; });
+              if (!chosen) return;
+              if (roundTried.indexOf(oid) < 0) roundTried.push(oid);
+              roundFeedback = chosen;
+              if (chosen.isStrongest) {
+                roundSolved = true;
+                state.stars += 1;
+                if (key === 'frase') state.phraseCompletedCount += 1;
+                else state.calmCompletedCount += 1;
+                saveState();
+              }
+              render();
+            });
+          });
+        }
+
+        function renderSuperpowers(root, stage, unlocked) {
+          var chosenLabels = SUPERPOWERS
+            .filter(function (sp) { return state.selectedPowerIds.indexOf(sp.id) >= 0; })
+            .map(function (sp) { return sp.label; })
+            .concat(state.customPowers);
+
+          root.innerHTML =
+            '<div class="focus-stage">' +
+              '<div class="focus-topbar">' +
+                '<button type="button" class="btn" id="backHomeBtn">← Volver a Mi Escudo</button>' +
+                '<div style="padding:8px 14px;border-radius:14px;background:var(--bg-surface);border:2px solid var(--border-color);font-size:0.85rem;font-weight:700;color:var(--accent-text)">Nivel ' + stage.level + ' · ' + unlocked.length + '/6 insignias</div>' +
+              '</div>' +
+              '<section class="surface-card">' +
+                '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--border-color)">' +
+                  '<div>' +
+                    '<h2 style="font-size:1.5rem;font-weight:700">Mis Superpoderes Reales</h2>' +
+                    '<p style="font-size:0.9rem;color:var(--text-secondary);margin-top:4px">Elige al menos 3 cosas geniales sobre ti para armar tu Tarjeta de Orgullo.</p>' +
+                  '</div>' +
+                  '<div style="background:var(--warm-soft);padding:8px 14px;border-radius:14px;text-align:center;flex-shrink:0">' +
+                    '<div style="font-size:0.7rem;font-weight:700;color:var(--warm)">Elegidos</div>' +
+                    '<div class="font-display" style="font-size:1.25rem;font-weight:700">' + chosenLabels.length + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<p style="font-size:0.92rem;font-weight:700;margin-top:18px">1. Toca tus superpoderes:</p>' +
+                '<div class="sp-grid">' +
+                  SUPERPOWERS.map(function (sp) {
+                    var active = state.selectedPowerIds.indexOf(sp.id) >= 0;
+                    return '<button type="button" class="sp-btn" data-sp-id="' + sp.id + '" style="background:' + (active ? 'var(--mint-bg)' : 'var(--bg-surface)') + ';border-color:' + (active ? 'var(--mint-border)' : 'var(--border-color)') + '">' +
+                      '<span>' + sp.label + '</span>' +
+                      '<span style="width:28px;height:28px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:' + (active ? 'var(--mint-text)' : 'var(--bg-subtle)') + ';color:' + (active ? '#ffffff' : 'var(--accent-text)') + '">' + (active ? '✓' : '+') + '</span>' +
+                    '</button>';
+                  }).join('') +
+                '</div>' +
+                '<form id="customPowerForm" style="margin-top:20px">' +
+                  '<label for="customPowerInput" style="display:block;font-size:0.92rem;font-weight:700;margin-bottom:8px">2. ¿Quieres escribir otro superpoder tuyo?</label>' +
+                  '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+                    '<input id="customPowerInput" class="text-input" type="text" maxlength="60" placeholder="Ej. Invento historias divertidas..." style="flex:1;min-width:200px" />' +
+                    '<button type="submit" class="btn btn-primary">Agregar poder</button>' +
+                  '</div>' +
+                '</form>' +
+                (state.customPowers.length > 0
+                  ? '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' +
+                      state.customPowers.map(function (cp, idx) {
+                        return '<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:12px;background:var(--warm-soft);border:2px solid var(--warm-border);font-size:0.84rem;font-weight:600">' +
+                          escapeHtml(cp) +
+                          '<button type="button" data-remove-cp="' + idx + '" aria-label="Quitar" style="background:none;border:none;cursor:pointer;font-weight:700;color:var(--text-primary)">✕</button>' +
+                        '</span>';
+                      }).join('') +
+                    '</div>'
+                  : '') +
+                '<div style="margin-top:22px;padding-top:18px;border-top:2px solid var(--border-color)">' +
+                  '<label for="kidNameInput" style="display:block;font-size:0.92rem;font-weight:700;margin-bottom:8px">3. Tu nombre para la tarjeta (opcional):</label>' +
+                  '<input id="kidNameInput" class="text-input" type="text" maxlength="32" placeholder="Ej. Sofía, Mateo, Val..." value="' + escapeHtml(state.kidName) + '" style="max-width:300px;margin-bottom:16px" />' +
+                  '<div class="pride-card">' +
+                    '<p style="font-size:0.78rem;font-weight:700;color:var(--warm)">Tarjeta de Orgullo · ' + stage.title + '</p>' +
+                    '<h3 style="font-size:1.3rem;font-weight:700;margin-top:4px">' + (state.kidName.trim() ? 'Superpoderes de ' + escapeHtml(state.kidName.trim()) : 'Mis Superpoderes Reales') + '</h3>' +
+                    (chosenLabels.length > 0
+                      ? '<ul style="margin:12px 0;padding-left:18px">' + chosenLabels.map(function (p) { return '<li style="margin-bottom:4px;font-weight:600">' + escapeHtml(p) + '</li>'; }).join('') + '</ul>'
+                      : '<p style="margin:12px 0;font-size:0.9rem;color:var(--text-secondary)">Toca arriba tus superpoderes para verlos brillar en tu tarjeta.</p>') +
+                    '<p style="padding-top:10px;border-top:1px solid var(--warm-border);font-weight:700">«Soy suficiente tal como soy.»</p>' +
+                  '</div>' +
+                  '<button type="button" class="btn btn-primary" id="copyPrideBtn" style="margin-top:14px">Copiar mi Tarjeta de Orgullo</button>' +
+                '</div>' +
+              '</section>' +
+            '</div>';
+
+          document.getElementById('backHomeBtn').addEventListener('click', function () { setTab('escudo'); });
+          root.querySelectorAll('[data-sp-id]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-sp-id');
+              var idx = state.selectedPowerIds.indexOf(id);
+              if (idx >= 0) state.selectedPowerIds.splice(idx, 1);
+              else state.selectedPowerIds.push(id);
+              saveState();
+              render();
+            });
+          });
+          document.getElementById('customPowerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var inp = document.getElementById('customPowerInput');
+            var val = inp.value.trim();
+            if (!val) return;
+            var dup = state.customPowers.some(function (item) { return item.toLowerCase() === val.toLowerCase(); });
+            if (!dup) state.customPowers.push(val);
+            saveState();
+            render();
+          });
+          root.querySelectorAll('[data-remove-cp]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var idx = parseInt(btn.getAttribute('data-remove-cp'), 10);
+              state.customPowers.splice(idx, 1);
+              saveState();
+              render();
+            });
+          });
+          document.getElementById('kidNameInput').addEventListener('input', function (e) {
+            state.kidName = e.target.value;
+            saveState();
+            var heading = root.querySelector('.pride-card h3');
+            if (heading) {
+              heading.textContent = state.kidName.trim() ? 'Superpoderes de ' + state.kidName.trim() : 'Mis Superpoderes Reales';
+            }
+          });
+          document.getElementById('copyPrideBtn').addEventListener('click', function () {
+            var btn = this;
+            var owner = state.kidName.trim() ? state.kidName.trim() : 'Mi Tarjeta de Orgullo';
+            var lines = chosenLabels.length > 0 ? chosenLabels.map(function (p) { return '• ' + p; }).join('\n') : '• Estoy descubriendo mis superpoderes reales';
+            var text = 'TARJETA DE ORGULLO — ' + owner.toUpperCase() + '\nEscudo: ' + stage.title + ' (' + state.stars + ' estrellas)\n\nMis Superpoderes Reales:\n' + lines + '\n\nRecordatorio: Soy suficiente tal como soy.';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+            } else {
+              fallbackCopy(text);
+            }
+            btn.textContent = '¡Tarjeta copiada!';
+            window.setTimeout(function () { btn.textContent = 'Copiar mi Tarjeta de Orgullo'; }, 2400);
+          });
+        }
+
+        function fallbackCopy(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+
+        function renderPause(root, stage, unlocked) {
+          var radius = 86;
+          var circumference = 2 * Math.PI * radius;
+          var progress = (60 - secondsLeft) / 60;
+          var dashOffset = circumference * (1 - progress);
+          var info = getBreathInfo();
+
+          root.innerHTML =
+            '<div class="focus-stage">' +
+              '<div class="focus-topbar">' +
+                '<button type="button" class="btn" id="backHomeBtn">← Volver a Mi Escudo</button>' +
+                '<div style="padding:8px 14px;border-radius:14px;background:var(--bg-surface);border:2px solid var(--border-color);font-size:0.85rem;font-weight:700;color:var(--accent-text)">Nivel ' + stage.level + ' · ' + unlocked.length + '/6 insignias</div>' +
+              '</div>' +
+              '<section class="surface-card">' +
+                '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--border-color)">' +
+                  '<div>' +
+                    '<h2 style="font-size:1.5rem;font-weight:700">Pausa de 60 Segundos</h2>' +
+                    '<p style="font-size:0.9rem;color:var(--text-secondary);margin-top:4px">Sigue el círculo para respirar y soltar el enojo o los nervios.</p>' +
+                  '</div>' +
+                  '<div style="background:var(--lavender-soft);padding:8px 14px;border-radius:14px;text-align:center;flex-shrink:0">' +
+                    '<div style="font-size:0.7rem;font-weight:700;color:var(--lavender-text)">Pausas</div>' +
+                    '<div class="font-display" style="font-size:1.25rem;font-weight:700">' + state.pausesCompleted + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="timer-wrap">' +
+                  '<div class="timer-ring-box">' +
+                    '<div class="breath-orb" style="background:' + info.bg + ';transform:scale(' + info.scale + ')"></div>' +
+                    '<svg viewBox="0 0 200 200" width="220" height="220" style="position:absolute;inset:0;transform:rotate(-90deg)" aria-hidden="true">' +
+                      '<circle cx="100" cy="100" r="' + radius + '" fill="none" stroke="var(--border-color)" stroke-width="12" />' +
+                      '<circle cx="100" cy="100" r="' + radius + '" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + circumference + '" stroke-dashoffset="' + dashOffset + '" style="transition:stroke-dashoffset 0.5s linear" />' +
+                    '</svg>' +
+                    '<span class="timer-center">' + secondsLeft + 's</span>' +
+                  '</div>' +
+                  '<p class="font-display" style="font-size:1.25rem;font-weight:700;color:var(--accent-text);margin-top:16px">' + info.label + '</p>' +
+                  '<p style="font-size:0.94rem;color:var(--text-secondary);margin-top:4px;max-width:380px">' + info.hint + '</p>' +
+                  (timerJustFinished
+                    ? '<div style="margin-top:16px;padding:14px;border-radius:16px;background:var(--mint-bg);border:2px solid var(--mint-border);max-width:380px;width:100%">' +
+                        '<p style="font-weight:700;color:var(--mint-text)">¡Completaste tu pausa!</p>' +
+                        '<p style="font-size:0.88rem;margin-top:4px">Cuidaste tu cuerpo y tu mente en solo un minuto.</p>' +
+                      '</div>'
+                    : '') +
+                  '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:22px">' +
+                    '<button type="button" class="btn btn-primary" id="togglePauseBtn" style="min-height:50px;padding:12px 26px;font-size:1rem">' +
+                      (timerRunning ? 'Pausar' : secondsLeft === 0 ? 'Repetir pausa' : secondsLeft < 60 ? 'Continuar' : 'Iniciar pausa') +
+                    '</button>' +
+                    '<button type="button" class="btn" id="resetPauseBtn" style="min-height:50px;background:var(--bg-subtle)">Reiniciar</button>' +
+                  '</div>' +
+                '</div>' +
+              '</section>' +
+            '</div>';
+
+          document.getElementById('backHomeBtn').addEventListener('click', function () { setTab('escudo'); });
+          document.getElementById('togglePauseBtn').addEventListener('click', function () {
+            if (timerRunning) {
+              timerRunning = false;
+              window.clearInterval(timerId);
+              render();
+              return;
+            }
+            if (secondsLeft === 0) secondsLeft = 60;
+            timerJustFinished = false;
+            timerRunning = true;
+            timerId = window.setInterval(function () {
+              secondsLeft -= 1;
+              if (secondsLeft <= 0) {
+                secondsLeft = 0;
+                timerRunning = false;
+                timerJustFinished = true;
+                window.clearInterval(timerId);
+                if (state.pausesCompleted === 0) state.stars += 1;
+                state.pausesCompleted += 1;
+                saveState();
+              }
+              if (activeTab === 'pausa') render();
+            }, 1000);
+            render();
+          });
+          document.getElementById('resetPauseBtn').addEventListener('click', function () {
+            timerRunning = false;
+            timerJustFinished = false;
+            window.clearInterval(timerId);
+            secondsLeft = 60;
+            render();
+          });
+        }
+
+        function render() {
+          document.documentElement.setAttribute('data-theme', state.theme);
+          document.getElementById('starCountText').textContent = String(state.stars);
+          renderNavs();
+
+          var root = document.getElementById('mainRoot');
+          var stage = getShieldStage(state.stars);
+          var unlocked = getUnlockedBadgeIds();
+
+          if (activeTab === 'escudo') renderHome(root, stage, unlocked);
+          else if (activeTab === 'frase' || activeTab === 'calma') renderChallenge(root, activeTab, stage, unlocked);
+          else if (activeTab === 'superpoderes') renderSuperpowers(root, stage, unlocked);
+          else if (activeTab === 'pausa') renderPause(root, stage, unlocked);
+        }
+
+        document.getElementById('brandHomeBtn').addEventListener('click', function () {
+          setTab('escudo');
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
