@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Escudo Soy Suficiente — Mini App</title>
+
+  <!-- Vista previa para WhatsApp y redes sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mi Escudo Soy Suficiente" />
+  <meta property="og:description" content="Juegos rápidos de autoestima, calma y confianza para niñas y niños de 8 a 12 años." />
+  <meta property="og:image" content="https://i.postimg.cc/5tcVT25V/Gemini-Generated-Image-bw348qbw348qbw34.jpg" />
+  <meta property="og:image:secure_url" content="https://i.postimg.cc/5tcVT25V/Gemini-Generated-Image-bw348qbw348qbw34.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Carátula de Mi Escudo Soy Suficiente" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mi Escudo Soy Suficiente" />
+  <meta name="twitter:description" content="Juegos rápidos de autoestima, calma y confianza para niñas y niños de 8 a 12 años." />
+  <meta name="twitter:image" content="https://i.postimg.cc/5tcVT25V/Gemini-Generated-Image-bw348qbw348qbw34.jpg" />
+
+  <style>
+    :root {
+      --bg: #f6f8f5;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --border: #e2e8f0;
+    }
+
+    body.theme-galaxia {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #818cf8;
+      --accent-soft: #312e81;
+      --ok: #4ade80;
+      --ok-soft: #14532d;
+      --border: #334155;
+    }
+
+    body.theme-amanecer {
+      --bg: #fff7ed;
+      --card: #ffffff;
+      --ink: #292524;
+      --muted: #57534e;
+      --accent: #ea580c;
+      --accent-soft: #ffedd5;
+      --ok: #16a34a;
+      --ok-soft: #dcfce7;
+      --border: #fed7aa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select, button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .hero-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .grid-games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .choice-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .breath-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 3px solid var(--accent);
+      margin: 18px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px;
+      transition: transform 1s ease-in-out;
+    }
+
+    .breath-circle.expand {
+      transform: scale(1.25);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="stats">
+        <span>⭐ Estrellas: <span id="starsCount">0</span></span>
+        <span>🏅 Insignias: <span id="badgesCount">0</span></span>
+      </div>
+      <div class="controls">
+        <select id="themeSelect" aria-label="Cambiar tema visual">
+          <option value="default">Modo Aventura</option>
+          <option value="theme-galaxia">Modo Galaxia</option>
+          <option value="theme-amanecer">Modo Amanecer</option>
+        </select>
+        <button id="resetBtn" type="button">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="hero-header">
+        <img
+          src="https://i.postimg.cc/5tcVT25V/Gemini-Generated-Image-bw348qbw348qbw34.jpg"
+          alt="Carátula Mi Escudo Soy Suficiente"
+          class="hero-thumb"
+        />
+        <div>
+          <h1 style="margin: 0 0 4px 0; font-size: 1.35rem;">Mi Escudo Soy Suficiente</h1>
+          <p class="muted" style="margin: 0;">Elige un reto corto para fortalecer tu confianza, tu calma y tu voz.</p>
+        </div>
+      </div>
+
+      <div class="grid-games">
+        <button class="primary" type="button" onclick="renderGame('frase')">1. Cambia la Frase</button>
+        <button class="primary" type="button" onclick="renderGame('calma')">2. Respuesta con Calma</button>
+        <button class="primary" type="button" onclick="renderGame('poderes')">3. Superpoderes</button>
+        <button class="primary" type="button" onclick="renderGame('pausa')">4. Pausa de 60s</button>
+      </div>
+    </div>
+
+    <div id="gameContainer" class="card"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "soy_suficiente_mini_app_v1";
+
+    const defaultState = {
+      stars: 0,
+      badges: [],
+      theme: "default",
+      powers: []
+    };
+
+    let state = loadState();
+    let breathInterval = null;
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return { ...defaultState, ...saved };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateHUD();
+    }
+
+    function addReward(points, badgeName) {
+      state.stars += points;
+      if (badgeName && !state.badges.includes(badgeName)) {
+        state.badges.push(badgeName);
+      }
+      saveState();
+    }
+
+    function updateHUD() {
+      document.getElementById("starsCount").textContent = state.stars;
+      document.getElementById("badgesCount").textContent = state.badges.length;
+      document.body.className = state.theme === "default" ? "" : state.theme;
+      document.getElementById("themeSelect").value = state.theme;
+    }
+
+    function clearBreathTimer() {
+      if (breathInterval) {
+        clearInterval(breathInterval);
+        breathInterval = null;
+      }
+    }
+
+    function renderGame(game) {
+      clearBreathTimer();
+      const container = document.getElementById("gameContainer");
+
+      if (game === "frase") {
+        const retos = [
+          {
+            thought: "“Me equivoqué en esto, no sirvo para nada.”",
+            options: [
+              { text: "Equivocarme es parte de aprender; hoy ya sé algo que antes no.", ok: true },
+              { text: "Mejor ya no lo intento nunca más.", ok: false }
+            ]
+          },
+          {
+            thought: "“Todos lo hacen más rápido que yo.”",
+            options: [
+              { text: "Cada persona avanza a su propio ritmo; mi avance también cuenta.", ok: true },
+              { text: "Si no soy el primero, no vale la pena.", ok: false }
+            ]
+          }
+        ];
+        const item = retos[state.stars % retos.length];
+
+        container.innerHTML = `
+          <h2>1. Cambia la Frase</h2>
+          <p>Pensamiento difícil: <strong>${item.thought}</strong></p>
+          <p class="muted">Elige una respuesta justa y amable:</p>
+          ${item.options.map((opt, i) => `
+            <button class="choice-btn" type="button" onclick="handleFrase(${i})">${opt.text}</button>
+          `).join("")}
+          <div id="feedback"></div>
+        `;
+        window.currentFraseOptions = item.options;
+      }
+
+      if (game === "calma") {
+        container.innerHTML = `
+          <h2>2. Mi Respuesta con Calma</h2>
+          <p>Situación: Llevas rato intentando algo y sientes ganas de aventar todo o cerrarte.</p>
+          <button class="choice-btn" type="button" onclick="showFeedback('¡Excelente! Nombrar lo que sientes y pedir un respiro te ayuda a tomar mejores decisiones.', true, 'Escudo de Calma')">
+            Respiro hondo, digo “necesito 2 minutos” y pido ayuda si hace falta.
+          </button>
+          <button class="choice-btn" type="button" onclick="showFeedback('Es normal tener ganas de explotar cuando algo frustra, pero puedes probar una pausa corta para cuidarte.', false)">
+            Rompo mis cosas y me encierro molesto sin decir nada.
+          </button>
+          <div id="feedback"></div>
+        `;
+      }
+
+      if (game === "poderes") {
+        const lista = [
+          "Soy buen amigo/a",
+          "Pido ayuda cuando la necesito",
+          "Me esfuerzo aunque cueste",
+          "Tengo imaginación",
+          "Sé decir “no” con respeto",
+          "Me gusta ayudar en casa"
+        ];
+        container.innerHTML = `
+          <h2>3. Mis Superpoderes Reales</h2>
+          <p class="muted">Selecciona tus fortalezas para armar tu Tarjeta de Orgullo:</p>
+          <div class="chips">
+            ${lista.map(p => `
+              <button type="button" class="chip ${state.powers.includes(p) ? "active" : ""}" onclick="togglePower('${p.replace(/'/g, "\\'")}')">
+                ${p}
+              </button>
+            `).join("")}
+          </div>
+          <div class="feedback" id="cardPreview">
+            <strong>Tu Tarjeta de Orgullo:</strong>
+            ${state.powers.length ? state.powers.join(" · ") : "Elige al menos una fortaleza para sumar +10 estrellas."}
+          </div>
+        `;
+      }
+
+      if (game === "pausa") {
+        container.innerHTML = `
+          <h2>4. Pausa de 60 Segundos</h2>
+          <p class="muted">Sigue el ritmo del círculo para bajar revoluciones.</p>
+          <div id="breathCircle" class="breath-circle">Listo</div>
+          <p style="text-align:center;">Tiempo restante: <strong id="timerSec">60</strong>s</p>
+          <div style="text-align:center;">
+            <button class="primary" type="button" onclick="startBreathing()">Iniciar pausa</button>
+          </div>
+          <div id="feedback"></div>
+        `;
+      }
+    }
+
+    window.handleFrase = function (index) {
+      const opt = window.currentFraseOptions[index];
+      showFeedback(
+        opt.ok
+          ? "¡Muy bien! Transformaste un pensamiento duro en fuerza real. (+10 ⭐ e insignia Voz Valiente)"
+          : "Ese pensamiento te hace sentir más pesado. Prueba elegir una frase que te trate con respeto.",
+        opt.ok,
+        "Voz Valiente"
+      );
+    };
+
+    window.showFeedback = function (msg, reward, badge) {
+      if (reward) addReward(10, badge);
+      const box = document.getElementById("feedback");
+      if (box) box.innerHTML = `<div class="feedback">${msg}</div>`;
+    };
+
+    window.togglePower = function (power) {
+      const exists = state.powers.includes(power);
+      if (exists) {
+        state.powers = state.powers.filter(item => item !== power);
+      } else {
+        state.powers.push(power);
+        addReward(10, "Constructor de Orgullo");
+      }
+      saveState();
+      renderGame("poderes");
+    };
+
+    window.startBreathing = function () {
+      clearBreathTimer();
+      let remaining = 60;
+      const circle = document.getElementById("breathCircle");
+      const timerEl = document.getElementById("timerSec");
+
+      const tick = () => {
+        remaining -= 1;
+        if (timerEl) timerEl.textContent = Math.max(remaining, 0);
+
+        const cycle = (60 - remaining) % 8;
+        if (circle) {
+          if (cycle < 4) {
+            circle.textContent = "Inhala\n(4s)";
+            circle.classList.add("expand");
+          } else {
+            circle.textContent = "Exhala\n(4s)";
+            circle.classList.remove("expand");
+          }
+        }
+
+        if (remaining <= 0) {
+          clearBreathTimer();
+          addReward(15, "Maestro de la Calma");
+          showFeedback("¡Completaste tu pausa de 60 segundos! (+15 ⭐ e insignia Maestro de la Calma)", true, "Maestro de la Calma");
+        }
+      };
+
+      tick();
+      breathInterval = setInterval(tick, 1000);
+    };
+
+    document.getElementById("themeSelect").addEventListener("change", (e) => {
+      state.theme = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      clearBreathTimer();
+      state = { ...defaultState };
+      saveState();
+      renderGame("frase");
+    });
+
+    updateHUD();
+    renderGame("frase");
+  </script>
+</body>
+</html>
