@@ -1,511 +1,165 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Escudo Soy Suficiente — Mini App</title>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explorador MAPA · Volver a ser tú</title>
+<style>
+:root{--navy:#14284B;--red:#D9433B;--gold:#F2B33D;--vio:#6C4BB8;--sky:#2F7FC1;--ink:#101B33}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+background:var(--navy) radial-gradient(circle at 20% 10%,#ffffff22 1px,transparent 2px) 0 0/90px 90px,radial-gradient(circle at 70% 60%,#ffffff1a 1px,transparent 2px) 0 0/130px 130px}
+#app{max-width:560px;margin:auto;padding:16px 16px 40px}
+h1,h2{margin:0;line-height:1.1}
+.card{background:#fff;color:var(--ink);border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 5px 0 #0003}
+.btn,.opt{display:block;width:100%;font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:16px;padding:14px;margin:10px 0 0;cursor:pointer;background:var(--gold);color:var(--ink);box-shadow:0 5px 0 #b57f10}
+.btn:active,.opt:active,.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #0004}
+.btn.alt{background:var(--vio);color:#fff;box-shadow:0 5px 0 #44307e}
+.opt{background:#EEF1F8;box-shadow:0 4px 0 #c5cce0;text-align:left}
+.opt.ok{background:#bff0c8;box-shadow:0 4px 0 #5db36e}.opt.no{background:#ffd0cc;box-shadow:0 4px 0 #d98a85}
+.bar{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.x{background:#ffffff22;color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:1rem;cursor:pointer}
+.pg{height:10px;background:#ffffff33;border-radius:9px;margin:10px 0;overflow:hidden}.pg i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
+.q{font-size:1.25rem;font-weight:800;margin:0 0 6px}.q small{font-weight:600;color:#55618a}
+.fb{border-radius:14px;padding:12px;margin:12px 0 0;font-weight:600;line-height:1.4}.fb.g{background:#e3f8e8}.fb.b{background:#fff1cf}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{background:#ffffff1f;border-radius:20px;padding:6px 12px;font-weight:800;font-size:.95rem}
+.tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:#fff;background:var(--c);border:0;border-radius:20px;padding:14px;margin:10px 0;cursor:pointer;box-shadow:0 5px 0 #0004}
+.tile b{font-size:2rem}.tile span{display:block;font-weight:800;font-size:1.1rem}.tile small{opacity:.9;font-weight:600}
+.tile.dn{filter:saturate(.4) brightness(.85)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mini button{font:inherit;font-size:1.7rem;background:#ffffff1f;border:0;border-radius:16px;padding:10px 2px;color:#fff;cursor:pointer}.mini small{display:block;font-size:.62rem;font-weight:800}
+.bomba{background:var(--gold);color:var(--ink);text-align:center;font-weight:800;font-size:1.15rem}.bomba small{display:block;font-size:.75rem;opacity:.7;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.cr{background:#fff;color:var(--ink);border-radius:18px;padding:12px;text-align:center}.cr b{display:block;font-size:2.6rem}.cr span{display:block;font-weight:800}.cr small{color:#55618a;font-weight:600}.cr.lk{opacity:.55}
+.bub{width:150px;height:150px;border-radius:50%;margin:24px auto;background:radial-gradient(circle at 35% 30%,#fff,#9cc9f2 60%,var(--sky));transform:scale(.8);transition:transform 4s ease-in-out}
+.center{text-align:center}.big{font-size:4.5rem;display:block;margin:6px 0}
+input{width:100%;font:inherit;font-size:1.2rem;padding:14px;border-radius:14px;border:3px solid var(--vio);margin-top:10px}
+.note{font-size:.8rem;opacity:.75;text-align:center;margin-top:18px;line-height:1.4}
+.pop{animation:pop .5s}@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.cf{position:fixed;top:-2rem;font-style:normal;font-size:1.6rem;animation:fall 1.6s ease-in forwards;pointer-events:none;z-index:9}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+:focus-visible{outline:4px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="app"></div>
+<script>
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s),A=$('#app'),K='exploradorMAPA1';
+const v=h=>{A.innerHTML=h;scrollTo(0,0)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||{n:'',st:0,done:{},seen:{},sk:0,last:''};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const ds=o=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const today=()=>ds(0);
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* saca elementos que el niño NO ha visto; si se acaban, reinicia el ciclo */
+function take(key,pool,n){let seen=S.seen[key]||[],idx=pool.map((_,i)=>i).filter(i=>!seen.includes(i));
+ if(idx.length<n){seen=[];idx=pool.map((_,i)=>i)}
+ idx=shuf(idx).slice(0,n);S.seen[key]=seen.concat(idx);save();return idx.map(i=>pool[i])}
+const need=k=>Math.ceil(4*k+k*k/2);
+const unlocked=()=>{let k=0;while(k<CR.length&&S.st>=need(k+1))k++;return k};
+const mk=(q,r,w,fo,fb)=>{const o=shuf([r,...w]);return{q,o,a:o.indexOf(r),f:[fo,fb]}};
+function burst(){for(let i=0;i<14;i++){const e=document.createElement('i');e.className='cf';e.textContent=['⭐','✨','🎉','💛'][i%4];e.style.left=Math.random()*95+'vw';e.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}}
 
-  <!-- Vista previa para WhatsApp y redes sociales -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Mi Escudo Soy Suficiente" />
-  <meta property="og:description" content="Retos rápidos, escudo interactivo, calma y confianza para niñas y niños de 8 a 12 años." />
-  <meta property="og:image" content="https://i.postimg.cc/5tcVT25V/Gemini-Generated-Image-bw348qbw348qbw34.jpg" />
-  <meta property="og:image:secure_url" content="https://i.postimg.cc/5tcVT25V/Gemini-Generated-Image-bw348qbw348qbw34.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:alt" content="Carátula de Mi Escudo Soy Suficiente" />
+/* ---------- contenido (se mezcla cada día) ---------- */
+const MO=[['🌋','Catastrófico','convierte un problema chico en el fin del mundo'],['🏷️','Etiquetador','te pega una etiqueta fea'],['🎯','Todo o nada','solo ve ganar o fracasar'],['🔮','Adivino','cree saber lo que piensan los demás'],['⚖️','Comparón','te mide contra otras personas'],['👉','Culpable','te echa la culpa de todo']];
+const TH=[["Si repruebo este examen, mi vida se acaba.",0],["Si me equivoco en la exposición, todos se reirán de mí para siempre.",0],["Mi amigo no contestó: seguro todo se arruinó.",0],["Soy un tonto.",1],["Soy un desastre.",1],["Soy el raro del salón.",1],["Si no gano, no sirvo.",2],["Si no me sale perfecto, mejor ni lo intento.",2],["O soy el mejor o soy un fracaso.",2],["Nadie quiere jugar conmigo, seguro piensan que soy aburrido.",3],["La maestra me vio raro, seguro piensa que soy flojo.",3],["Se rieron, seguro fue de mí.",3],["Mi hermana sí es buena en todo.",4],["Todos leen más rápido que yo.",4],["Mi primo sí puede, yo no.",4],["Mis papás se pelearon por mi culpa.",5],["El equipo perdió por mi culpa.",5],["Mi amiga está triste, seguro hice algo mal.",5]];
+const VZ=[["Qué tonto soy, me equivoqué otra vez.","Me equivoqué. Puedo aprender y probar de nuevo.","No pasó nada, nada importa.","Fue culpa de mi compañero, no mía."],
+["Nunca voy a aprender esto.","Todavía no me sale. Con práctica puede salir.","Mejor me rindo.","Esto es para otros, no para mí."],
+["Todos se burlaron de mí.","Me dio vergüenza. Puedo respirar y contárselo a alguien de confianza.","Voy a burlarme yo también de ellos.","Mejor nunca vuelvo a hablar."],
+["No soy bueno en nada.","Hay cosas que me cuestan y otras que hago bien. Voy a recordar una.","Soy el mejor, nada me cuesta.","Es verdad, no sirvo."],
+["Perdí el juego, soy un perdedor.","Perdí este juego. Puedo felicitar y practicar para el siguiente.","El juego estaba chueco, todo es injusto.","Nunca más voy a jugar."],
+["Me enojé y grité. Soy malo.","Me enojé y grité. Puedo pedir perdón y buscar una forma más tranquila.","Se lo merecían, gritar está bien.","No me importa lo que pasó."],
+["Qué miedo, no voy a poder.","Tengo miedo y puedo dar un paso pequeño con apoyo.","No hay nada que temer, no seas ridículo.","Mejor me escondo para siempre."],
+["Mi dibujo es feo.","Mi dibujo puede mejorar y me gustó hacerlo.","Lo rompo y ya.","Está perfecto, ya no necesito aprender."],
+["No le caigo bien a nadie.","No caigo bien a todos, pero puedo buscar amistades que me traten con respeto.","Entonces yo tampoco quiero a nadie.","Haré lo que sea para caerles bien."],
+["Me salió mal la exposición.","No salió como quería. ¿Qué aprendí y qué cambio la próxima vez?","La maestra es injusta.","Soy un desastre hablando."]];
+const SEM=[["Alguien te pide una foto tuya y que no se lo cuentes a nadie.",0,"Rojo: di no, deja de responder y cuéntaselo a un adulto de confianza."],
+["Te ponen un apodo que te duele y siguen aunque pediste que pararan.",0,"Rojo: di «Para, no me gusta» y pide ayuda si siguen."],
+["Un compañero te presiona para hacer algo peligroso.",0,"Rojo: no tienes que demostrar valentía haciendo algo peligroso."],
+["Alguien te pide un secreto que te da miedo.",0,"Rojo: los secretos que asustan se cuentan a un adulto seguro."],
+["Un familiar te pide un abrazo y hoy no quieres.",0,"Rojo: tu cuerpo, tu decisión. Puedes ofrecer un choque de manos."],
+["Un desconocido en un chat te pregunta dónde vives.",0,"Rojo: no compartas datos personales y avisa a un adulto."],
+["Un amigo te pide tu contraseña del videojuego.",0,"Rojo: las contraseñas no se comparten con amistades."],
+["Te invitan a una fiesta y casi no conoces a nadie.",1,"Amarillo: pide tiempo, pregunta quién va y decide con calma."],
+["Tu amigo te pide copiar tu tarea.",1,"Amarillo: piensa qué quieres. Puedes explicarle cómo hacerla."],
+["No estás seguro de si una broma te gustó o no.",1,"Amarillo: escucha a tu cuerpo. Si no te gusta, puedes pedir que pare."],
+["Te piden prestar tu juguete favorito.",1,"Amarillo: es tu decisión. Puedes preguntar cuándo lo devolverá."],
+["Una actividad nueva te da curiosidad y nervios.",1,"Amarillo: da un paso pequeño y pide apoyo si lo necesitas."],
+["Tu amiga te invita a dibujar juntos y quieres.",2,"Verde: te sientes bien y es seguro. ¡Adelante!"],
+["Tu abuela te da un abrazo y tú quieres uno.",2,"Verde: cuando tú quieres, ¡abrazo seguro!"],
+["Un compañero te felicita y te sientes contento.",2,"Verde: recibir cariño sano se disfruta."],
+["En tu equipo te piden tu opinión y puedes darla con respeto.",2,"Verde: tu opinión merece ser escuchada."],
+["Un adulto te explica por qué existe una regla y lo entiendes.",2,"Verde: las reglas se pueden explicar."],
+["Un amigo pide tu ayuda con una tarea y tienes tiempo y ganas.",2,"Verde: ayudar por gusto también es amor propio."]];
+const COF=[["Valentía","Haz hoy una pregunta que te dé un poquito de nervios."],["Curiosidad","Aprende un dato nuevo y cuéntaselo a alguien."],["Amabilidad","Haz algo amable por alguien sin que te lo pidan."],["Creatividad","Inventa otro final para tu cuento o serie favorita."],["Paciencia","Cuando algo te desespere, cuenta hasta 10 y respira antes de actuar."],["Constancia","Practica 10 minutos algo que te cuesta."],["Honestidad","Di algo con sinceridad y respeto, aunque te dé pena."],["Gratitud","Agradece a alguien por algo específico."],["Humor","Haz reír a alguien sin burlarte de nadie."],["Escucha","Escucha a alguien sin interrumpir ni dar consejos."],["Organización","Escribe 3 cosas que harás hoy y tacha cada una."],["Liderazgo","Invita a jugar a alguien que está solo."],["Calma","Haz tres respiraciones largas antes de una tarea difícil."],["Generosidad","Comparte algo tuyo, porque tú quieras, con alguien."],["Humildad","Pide ayuda con algo y agradécela."],["Esfuerzo","Cuenta qué estrategia usaste para resolver un problema."],["Autocuidado","Toma agua, estírate y descansa un momento."],["Respeto","Pide permiso antes de tomar o tocar algo ajeno."]];
+const FAM=["Cuéntale a alguien de tu familia algo bueno de tu día.","Pregunta a un adulto cómo fue su día y escucha sin interrumpir.","Inventen juntos un saludo secreto que no necesite contacto físico.","Escriban juntos tres reglas de respeto para su casa.","Pide a un abuelo o adulto mayor una historia de cuando era niño.","Cada quien dice algo bueno, algo difícil y algo que necesita (10 minutos).","Elige una regla de casa y pregunta para qué sirve.","Dibujen juntos a su familia como un equipo.","Di «gracias por…» a tres personas hoy.","Acuerden una palabra clave para pedir ayuda sin explicar nada.","Preparen juntos algo sencillo de comer.","Armen una caja de calma familiar con 5 objetos.","Cuéntale a un adulto de confianza un miedo pequeño y piensen un paso para enfrentarlo.","Busquen una foto familiar y cuenten qué recuerdan.","Escribe una notita de cariño y déjala en un lugar sorpresa.","Jueguen 10 minutos sin pantallas lo que tú elijas.","Practiquen el semáforo con una situación inventada.","Digan una cosa que admiran el uno del otro."];
+const CALM=["Imagina tu lugar seguro: ¿de qué color es? ¿qué sonido hay? Cuéntaselo a alguien o dibújalo.","Recuerda un momento en que te sentiste fuerte. Junta pulgar e índice y di «puedo».","Imagina que soltaste un globo con tu preocupación. ¿Hacia dónde se va?","Mira alrededor: encuentra 5 cosas que ves, 4 que sientes y 3 que escuchas.","Piensa en alguien que te cuida. ¿Qué te diría ahora?","Pon una mano en el corazón y di: «Estoy aprendiendo y está bien».","Imagina un árbol de raíces profundas: ¿qué personas están en tus raíces?","Sacude manos y hombros 10 segundos como muñeco de trapo y respira."];
+const FEEL=[['😄','Súper tranquilo'],['😊','Bien'],['😐','Así así'],['😟','Nervioso'],['😠','Enojado'],['😢','Triste']];
+const MT=[["¡Qué bien! Cuéntale a alguien qué lo causó.","Usa esa energía para ayudar a alguien hoy.","Anota 3 cosas que te hicieron sentir así."],["Qué bueno. Practica algo que te gusta.","Agradece algo pequeño de hoy.","Comparte una sonrisa con alguien."],["Está bien sentir «así así». Muévete 2 minutos y mira si cambia.","Pregúntate: ¿necesito descanso, juego o compañía?","Haz algo pequeño que te guste y vuelve a medir."],["El nervio avisa que algo importa. Haz 3 respiraciones largas.","Di en voz baja: «Puedo dar un paso pequeño y pedir ayuda».","Cuéntale a un adulto de confianza qué te preocupa."],["El enojo necesita una salida segura: aléjate un momento, respira y nombra qué pasó.","Aprieta fuerte las manos 5 segundos y suéltalas despacio.","Cuando estés listo di: «Necesito diez minutos para calmarme»."],["La tristeza merece compañía. Busca un adulto que te escuche.","Llorar o descansar también ayuda. No tienes que esconderlo.","Dibuja cómo se siente y enséñaselo a alguien de confianza."]];
+const BO=["No tienes que ser perfecto para valer. Ya eres suficiente.","Un pensamiento no es un hecho.","Decir no a otros puede ser decirme sí a mí.","Un error es información, no un veredicto.","Pedir ayuda es de valientes.","Lo que me hace diferente me hace valioso.","«Todavía» es la palabra más poderosa.","Puedo sentir dos cosas a la vez.","Mi cuerpo, mi decisión.","Los secretos que asustan se cuentan.","Soy mucho más que mis calificaciones.","Puedo querer a mi familia y sentir enojo."];
+const CR=[['🦊','Zorro Curioso','Hace preguntas'],['🐢','Tortuga Paciente','Va a su ritmo'],['🦉','Búho Detective','Revisa las pruebas'],['🐬','Delfín Amable','Se habla bonito'],['🦁','León Valiente','Da pasos pequeños'],['🐘','Elefante Memorioso','Recuerda sus logros'],['🦋','Mariposa Cambiante','Cambia y sigue siendo ella'],['🐙','Pulpo Calmado','Respira con muchos brazos'],['🦄','Unicornio Único','Su magia es única'],['🐧','Pingüino de Equipo','Pide ayuda'],['🐼','Panda Descansado','Sabe parar'],['🐝','Abeja Constante','Lo intenta otra vez'],['🐺','Lobo Límite','Dice no con respeto'],['🐞','Catarina Reparadora','Repara sus errores'],['🦅','Águila Soñadora','Mira lejos'],['🐉','Dragón Suficiente','Ya es suficiente']];
+const GM={mon:['🔍','Cazamonstruos','Descubre qué monstruo habla en tu mente','var(--vio)'],voz:['💬','Voz amiga','Cambia la voz crítica por una amiga','var(--red)'],sem:['🚦','Semáforo','Rojo, amarillo o verde','#B9831A'],calma:['🫧','Burbuja de calma','Respira con la burbuja','var(--sky)'],cofre:['🎁','Cofre de fortalezas','Abre y descubre tu reto','#8A3FA8'],fam:['🏠','Misión en familia','Algo para hacer juntos','#1E8A6E'],mood:['🌡️','Termómetro','¿Cómo estás hoy?','#C2503A']};
+const RK=['Aprendiz','Explorador','Rastreador','Guardián','Capitán','Leyenda'];
+const plan=()=>shuf(Object.keys(GM),rng(hash(today()+'MAPA'))).slice(0,3);
 
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Mi Escudo Soy Suficiente" />
-  <meta name="twitter:description" content="Retos rápidos, escudo interactivo, calma y confianza para niñas y niños de 8 a 12 años." />
-  <meta name="twitter:image" content="https://i.postimg.cc/5tcVT25V/Gemini-Generated-Image-bw348qbw348qbw34.jpg" />
+/* ---------- pantallas ---------- */
+const cal={on:0};
+function home(){cal.on=0;if(!S.n)return welcome();
+ const t=today(),d=S.done[t]||[],p=plan(),k=unlocked(),sk=(S.last===t||S.last===ds(-1))?S.sk:0;
+ const pr=k>=CR.length?100:Math.round((S.st-need(k))/(need(k+1)-need(k))*100);
+ v(`<h1>¡Hola, ${esc(S.n)}!</h1>
+ <div class="chips"><span class="chip">⭐ ${S.st}</span><span class="chip">🔥 ${sk} ${sk==1?'día':'días'}</span><span class="chip">🧭 ${RK[Math.min(5,Math.floor(S.st/30))]}</span></div>
+ <div class="pg" title="Siguiente criatura"><i style="width:${pr}%"></i></div>
+ <h2 style="margin-top:18px">Misiones de hoy</h2>
+ ${p.map(g=>`<button class="tile ${d.includes(g)?'dn':''}" style="--c:${GM[g][3]}" onclick="go('${g}')"><b>${d.includes(g)?'✅':GM[g][0]}</b><div><span>${GM[g][1]}</span><small>${GM[g][2]}</small></div></button>`).join('')}
+ <div class="card bomba"><small>La bomba del día</small>${BO[hash(t)%BO.length]}</div>
+ <h2>Más juegos</h2><div class="mini" style="margin-top:10px">${Object.keys(GM).map(g=>`<button onclick="go('${g}')">${GM[g][0]}<small>${GM[g][1]}</small></button>`).join('')}<button onclick="album()">📖<small>Álbum</small></button></div>
+ <p class="note">Mañana habrá misiones nuevas. Si algo te preocupa o te asusta, cuéntaselo a un adulto de confianza.<br>Volver a ser tú · Carlos Luna</p>`)}
+function welcome(){v(`<div class="center"><span class="big pop">🧭</span><h1>Explorador MAPA</h1><p style="font-weight:600">Cada día hay misiones nuevas, criaturas por descubrir y herramientas para quererte, calmarte y poner límites.</p></div>
+ <div class="card"><b>¿Cómo te llamas, explorador o exploradora?</b><input id="nm" maxlength="18" placeholder="Tu nombre de superhéroe" autocomplete="off"><button class="btn" onclick="S.n=($('#nm').value.trim()||'Explorador');save();home()">¡Empezar el viaje!</button></div>`)}
+function go(id){({mon:()=>quiz(id,take('mon',TH,4).map(([t,m])=>{const lab=i=>MO[i][0]+' '+MO[i][1];
+  return mk('«'+t+'»<br><small>¿Qué monstruo lo dice?</small>',lab(m),shuf(MO.map((_,i)=>i).filter(i=>i!=m)).slice(0,3).map(lab),'¡Lo descubriste! '+MO[m][1]+' '+MO[m][2]+'. Pregúntale: ¿qué pruebas tienes?','Era '+lab(m)+': '+MO[m][2]+'.')})),
+ voz:()=>quiz(id,take('voz',VZ,4).map(([c,a,w,x])=>mk('Tu voz crítica dice: «'+c+'»<br><small>¿Cuál es la voz amiga?</small>',a,[w,x],'¡Eso! La voz amiga dice la verdad con cariño.','La voz amiga no exagera ni lo niega: dice la verdad con cariño.'))),
+ sem:()=>quiz(id,take('sem',SEM,5).map(([q,c,f])=>({q:q+'<br><small>¿Qué luz es?</small>',o:['🔴 Alto','🟡 Pausa','🟢 Adelante'],a:c,f:['¡Bien! '+f,f]}))),
+ calma:calma,cofre:cofre,fam:fam,mood:mood})[id]()}
 
-  <style>
-    :root {
-      --bg: #f4f7f2;
-      --card: #ffffff;
-      --ink: #1e293b;
-      --muted: #475569;
-      --accent: #1d4ed8;
-      --accent-soft: #dbeafe;
-      --ok: #14532d;
-      --ok-bg: #dcfce7;
-      --info-bg: #eff6ff;
-      --info-ink: #1e40af;
-      --border: #e2e8f0;
-      --shield-base: #93c5fd;
-      --shield-trim: #1d4ed8;
-    }
+let Q;
+function quiz(id,items){Q={id,items,i:0,ok:0,done:0};qs()}
+function qs(){const it=Q.items[Q.i],g=GM[Q.id];
+ v(`<div class="bar"><button class="x" onclick="home()" aria-label="Salir">✕</button><b>${g[0]} ${g[1]}</b><span>${Q.i+1}/${Q.items.length}</span></div>
+ <div class="pg"><i style="width:${Q.i/Q.items.length*100}%"></i></div>
+ <div class="card"><p class="q">${it.q}</p>${it.o.map((t,k)=>`<button class="opt" onclick="pk(${k})">${t}</button>`).join('')}<div id="fb"></div></div>`)}
+function pk(k){if(Q.done)return;Q.done=1;const it=Q.items[Q.i],g=k==it.a;if(g)Q.ok++;
+ document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j==it.a)b.classList.add('ok');else if(j==k)b.classList.add('no')});
+ $('#fb').innerHTML=`<p class="fb ${g?'g':'b'}">${g?'⭐ ':'💡 '}${it.f[g?0:1]}</p><button class="btn" onclick="nx()">${Q.i+1<Q.items.length?'Siguiente':'Ver resultado'}</button>`;if(g)burst()}
+function nx(){Q.i++;Q.done=0;Q.i<Q.items.length?qs():fin(Q.id,Q.ok)}
 
-    body.theme-galaxia {
-      --bg: #0b1120;
-      --card: #162033;
-      --ink: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #818cf8;
-      --accent-soft: #2e2a6e;
-      --ok: #86efac;
-      --ok-bg: #14532d;
-      --info-bg: #1e293b;
-      --info-ink: #c7d2fe;
-      --border: #2c3b55;
-      --shield-base: #6366f1;
-      --shield-trim: #c4b5fd;
-    }
+function calma(){const p=take('cal',CALM,1)[0];cal.on=1;let n=0;
+ v(`<div class="bar"><button class="x" onclick="home()" aria-label="Salir">✕</button><b>🫧 Burbuja de calma</b><span></span></div>
+ <div class="card center"><div class="bub" id="bub"></div><p class="q" id="bt">Siéntate cómodo. Vamos a respirar 4 veces con la burbuja.</p><button class="btn alt" id="go" onclick="this.remove();cy()">Empezar</button></div>`);
+ window.cy=()=>{if(!cal.on)return;if(n>=4){$('#bub').style.transform='scale(1)';$('#bt').textContent='Muy bien. Tu mente se siente más suelta.';
+   $('#bt').insertAdjacentHTML('afterend',`<p class="fb g">${p}</p><button class="btn" onclick="fin('calma',2)">Lo hice</button>`);return}
+  $('#bt').textContent='Inhala por la nariz…';$('#bub').style.transform='scale(1.5)';
+  setTimeout(()=>{if(!cal.on)return;$('#bt').textContent='Suelta el aire despacio…';$('#bub').style.transform='scale(.8)';setTimeout(()=>{n++;cy()},6000)},4000)}}
+function cofre(){const[c,r]=take('cof',COF,1)[0];
+ v(`<div class="bar"><button class="x" onclick="home()" aria-label="Salir">✕</button><b>🎁 Cofre de fortalezas</b><span></span></div>
+ <div class="card center" id="cf"><span class="big pop">🎁</span><p class="q">Toca el cofre para ver qué fortaleza te toca hoy.</p><button class="btn" id="ob">Abrir cofre</button></div>`);
+ $('#ob').onclick=()=>{burst();$('#cf').innerHTML=`<span class="big pop">✨</span><p class="q">Tu fortaleza: ${c}</p><p class="fb g">${r}</p><button class="btn" id="ok">Lo haré hoy</button>`;$('#ok').onclick=()=>fin('cofre',2)}}
+function fam(){const m=take('fam',FAM,1)[0];
+ v(`<div class="bar"><button class="x" onclick="home()" aria-label="Salir">✕</button><b>🏠 Misión en familia</b><span></span></div>
+ <div class="card center"><span class="big">🏠</span><p class="q">${m}</p><button class="btn" onclick="fin('fam',2)">¡Misión cumplida!</button><button class="btn alt" onclick="fam()">Otra misión</button></div>`)}
+function mood(){v(`<div class="bar"><button class="x" onclick="home()" aria-label="Salir">✕</button><b>🌡️ Termómetro</b><span></span></div>
+ <div class="card center"><p class="q">¿Cómo está tu termómetro hoy?</p><div class="mini" style="grid-template-columns:repeat(3,1fr)">${FEEL.map((f,i)=>`<button style="background:#EEF1F8;color:var(--ink)" onclick="md(${i})">${f[0]}<small>${f[1]}</small></button>`).join('')}</div><div id="mt"></div></div>`)}
+function md(i){$('#mt').innerHTML=`<p class="fb g">${take('mt'+i,MT[i],1)[0]}</p><p class="fb b">Sentir de todo está bien. Si algo pesa mucho, cuéntaselo a un adulto de confianza.</p><button class="btn" onclick="fin('mood',2)">Listo</button>`}
 
-    body.theme-amanecer {
-      --bg: #fff7ed;
-      --card: #ffffff;
-      --ink: #292524;
-      --muted: #57534e;
-      --accent: #ea580c;
-      --accent-soft: #ffedd5;
-      --ok: #14532d;
-      --ok-bg: #dcfce7;
-      --info-bg: #fff7ed;
-      --info-ink: #9a3412;
-      --border: #fed7aa;
-      --shield-base: #fdba74;
-      --shield-trim: #c2410c;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      padding: 14px;
-    }
-
-    .app {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 14px;
-    }
-
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    select, button, input[type="text"] {
-      font: inherit;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      background: var(--card);
-      color: var(--ink);
-    }
-
-    select, button {
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    button.primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    button.primary:hover {
-      opacity: 0.94;
-    }
-
-    button.secondary {
-      background: var(--accent-soft);
-      color: var(--ink);
-      border-color: var(--border);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .hero-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .hero-thumb {
-      width: 74px;
-      height: 74px;
-      border-radius: 16px;
-      object-fit: cover;
-      border: 2px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .mood-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .mood-btn {
-      padding: 8px 12px;
-      font-size: 0.88rem;
-      border-radius: 999px;
-      background: var(--bg);
-    }
-
-    .mood-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    .grid-games {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .shield-box {
-      display: grid;
-      grid-template-columns: 130px 1fr;
-      gap: 16px;
-      align-items: center;
-    }
-
-    @media (max-width: 540px) {
-      .shield-box {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-      }
-    }
-
-    .badges-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .badge-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 0.86rem;
-      background: var(--bg);
-      opacity: 0.65;
-    }
-
-    .badge-item.unlocked {
-      opacity: 1;
-      background: var(--ok-bg);
-      color: var(--ok);
-      border-color: transparent;
-    }
-
-    .choice-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 14px;
-      margin-bottom: 10px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .choice-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .feedback {
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 14px;
-      background: var(--ok-bg);
-      color: var(--ok);
-      font-weight: 600;
-    }
-
-    .tip-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--info-bg);
-      color: var(--info-ink);
-      font-size: 0.9rem;
-    }
-
-    .breath-circle {
-      width: 128px;
-      height: 128px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 3px solid var(--accent);
-      margin: 16px auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      text-align: center;
-      padding: 10px;
-      transition: transform 1s ease-in-out;
-      white-space: pre-line;
-    }
-
-    .breath-circle.expand {
-      transform: scale(1.25);
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .chip {
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 0.88rem;
-    }
-
-    .chip.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    .custom-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .custom-row input {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <div class="topbar">
-      <div class="stats">
-        <span>⭐ Estrellas: <span id="starsCount">0</span></span>
-        <span>🏅 Insignias: <span id="badgesCount">0</span>/6</span>
-        <span>🔥 Racha: <span id="streakCount">0</span></span>
-      </div>
-      <div class="controls">
-        <select id="themeSelect" aria-label="Cambiar tema visual">
-          <option value="default">Modo Aventura</option>
-          <option value="theme-galaxia">Modo Galaxia</option>
-          <option value="theme-amanecer">Modo Amanecer</option>
-        </select>
-        <button id="resetBtn" type="button">Reiniciar</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="hero-header">
-        <img
-          src="https://i.postimg.cc/5tcVT25V/Gemini-Generated-Image-bw348qbw348qbw34.jpg"
-          alt="Carátula Mi Escudo Soy Suficiente"
-          class="hero-thumb"
-        />
-        <div>
-          <h1 style="margin: 0 0 4px 0; font-size: 1.35rem;">Mi Escudo Soy Suficiente</h1>
-          <p class="muted" style="margin: 0;">Retos rápidos sin perder vidas, para fortalecer tu voz, tu calma y tu confianza.</p>
-        </div>
-      </div>
-
-      <div>
-        <strong style="font-size: 0.92rem;">¿Cómo llegas hoy?</strong>
-        <div class="mood-row" id="moodRow"></div>
-      </div>
-
-      <div class="grid-games" id="gameNav">
-        <button class="primary" type="button" data-game="frase">1. Cambia la Frase</button>
-        <button class="primary" type="button" data-game="calma">2. Respuesta con Calma</button>
-        <button class="primary" type="button" data-game="poderes">3. Superpoderes</button>
-        <button class="primary" type="button" data-game="pausa">4. Pausa de 60s</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="shield-box">
-        <svg id="shieldSvg" viewBox="0 0 120 140" width="120" height="140" aria-label="Escudo interactivo de progreso">
-          <path
-            d="M60 10 L104 28 L96 82 C92 108 76 124 60 132 C44 124 28 108 24 82 L16 28 Z"
-            fill="var(--shield-base)"
-            stroke="var(--shield-trim)"
-            stroke-width="5"
-          />
-          <path
-            id="shieldInner"
-            d="M60 24 L90 36 L84 78 C81 98 70 110 60 116 C50 110 39 98 36 78 L30 36 Z"
-            fill="#ffffff"
-            fill-opacity="0.22"
-            style="display: none;"
-          />
-          <polygon
-            id="shieldStar"
-            points="60,44 65,56 78,56 68,64 71,77 60,70 49,77 52,64 42,56 55,56"
-            fill="#facc15"
-            stroke="#ca8a04"
-            stroke-width="2"
-            style="display: none;"
-          />
-          <circle
-            id="shieldRing"
-            cx="60"
-            cy="62"
-            r="34"
-            fill="none"
-            stroke="#fde047"
-            stroke-width="3"
-            stroke-dasharray="6 4"
-            style="display: none;"
-          />
-        </svg>
-
-        <div>
-          <h2 style="margin: 0 0 4px 0; font-size: 1.1rem;">Tu Escudo en Construcción</h2>
-          <p class="muted" id="shieldStatusText" style="margin: 0 0 8px 0;"></p>
-          <div class="badges-grid" id="badgesGrid"></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="gameContainer" class="card"></div>
-  </div>
-
-  <script>
-    (function () {
-      const STORAGE_KEY = "soy_suficiente_mini_app_v2";
-
-      const BADGES_CATALOG = [
-        { id: "voz_valiente", name: "Voz Valiente", hint: "Cambia 1 pensamiento difícil en 'Cambia la Frase'." },
-        { id: "escudo_calma", name: "Escudo de Calma", hint: "Elige 1 respuesta con calma en 'Respuesta con Calma'." },
-        { id: "constructor_orgullo", name: "Constructor de Orgullo", hint: "Elige o escribe al menos 2 fortalezas." },
-        { id: "maestro_pausa", name: "Maestro de la Pausa", hint: "Completa 1 pausa guiada de 60 segundos." },
-        { id: "mente_firme", name: "Mente Firme", hint: "Suma 50 estrellas en tus retos." },
-        { id: "constancia_real", name: "Constancia Real", hint: "Completa 5 respuestas o retos seguidos." }
-      ];
-
-      const MOODS = [
-        { id: "frustrado", label: "😤 Con algo de enojo o frustración", game: "pausa", note: "Cuando hay enojo o frustración, bajar revoluciones primero ayuda a pensar más claro." },
-        { id: "dudando", label: "🤔 Dudando de mí", game: "frase", note: "Las dudas son normales a esta edad; practicar frases justas le quita fuerza a la crítica." },
-        { id: "tranquilo", label: "😊 Tranquilo/a y con ganas de jugar", game: "poderes", note: "Buen momento para sumar fortalezas a tu escudo y probar distintos retos." },
-        { id: "reto", label: "⚡ Listo/a para un reto", game: "calma", note: "Pon a prueba cómo respondes ante situaciones cotidianas de casa, escuela o pantallas." }
-      ];
-
-      const FRASE_RETOS = [
-        {
-          thought: "“Me equivoqué en esto, no sirvo para nada.”",
-          options: [
-            { text: "Equivocarme es parte de aprender; hoy ya sé algo que antes no.", ok: true, why: "Separar un error de tu valor personal te permite seguir intentando sin castigarte." },
-            { text: "Mejor ya no lo intento nunca más.", ok: false, why: "Rendirse de golpe te quita la chance de mejorar con práctica." },
-            { text: "Soy el peor de todos.", ok: false, why: "Exagerar el fallo hace más grande el problema y te baja el ánimo." }
-          ]
-        },
-        {
-          thought: "“Todos lo hacen más rápido que yo.”",
-          options: [
-            { text: "Cada persona avanza a su propio ritmo; lo importante es mi avance.", ok: true, why: "Medirte por tu propio progreso te da seguridad real." },
-            { text: "Si no soy el primero, no vale la pena.", ok: false, why: "Tu valor no depende de ir más rápido que los demás." },
-            { text: "Voy a fingir que no me importa para no quedar mal.", ok: false, why: "Esconder lo que sientes cansa mucho más que pedir un respiro." }
-          ]
-        },
-        {
-          thought: "“Si digo lo que pienso, a lo mejor se burlan.”",
-          options: [
-            { text: "Mi opinión importa; puedo decirla con claridad y respeto.", ok: true, why: "Hablar con calma fortalece tu voz poco a poco." },
-            { text: "Mejor me callo siempre y nunca digo nada.", ok: false, why: "Callarte todo el tiempo hace que tu voz se sienta pequeña." },
-            { text: "Voy a gritar para que me hagan caso.", ok: false, why: "Gritar suele generar más choque que escucha." }
-          ]
-        },
-        {
-          thought: "“A la primera no me salió, entonces no puedo.”",
-          options: [
-            { text: "Casi nada sale perfecto a la primera; puedo probar otro intento.", ok: true, why: "La constancia construye habilidad más que la perfección." },
-            { text: "Esto es imposible para mí.", ok: false, why: "Decir 'imposible' cierra la puerta antes de aprender el truco." },
-            { text: "Qué flojera seguir.", ok: false, why: "Es válido descansar 2 minutos, pero no darte por vencido/a por un intento." }
-          ]
-        },
-        {
-          thought: "“Me regañaron, seguro soy un problema.”",
-          options: [
-            { text: "Que me corrijan una conducta no significa que yo sea malo/a.", ok: true, why: "Una cosa es lo que hiciste y otra muy distinta quién eres." },
-            { text: "Siempre hago todo mal.", ok: false, why: "Generalizar te hace cargar culpas que no te corresponden." },
-            { text: "Ya nada me importa.", ok: false, why: "Apagarte por dentro no resuelve lo que pasó." }
-          ]
-        },
-        {
-          thought: "“No me invitaron, seguro ya no les caigo bien.”",
-          options: [
-            { text: "A veces pasan cosas por horarios o planes distintos; no es automático que me rechacen.", ok: true, why: "Evitar adivinar lo peor te ahorra angustia innecesaria." },
-            { text: "Nadie me quiere.", ok: false, why: "Un momento puntual no borra a quienes sí te aprecian." },
-            { text: "Tampoco quiero saber nada de nadie.", ok: false, why: "Aislarte enojado/a puede hacerte sentir más solo/a." }
-          ]
-        },
-        {
-          thought: "“Me cuesta trabajo concentrarme hoy.”",
-          options: [
-            { text: "Hoy mi mente está más cansada; puedo hacer una pausa corta y avanzar poco a poco.", ok: true, why: "Adaptar tu ritmo a cómo estás hoy es cuidarte." },
-            { text: "Estoy tonto/a hoy.", ok: false, why: "Tener un día pesado no define tu inteligencia." },
-            { text: "Voy a dejar todo tirado.", ok: false, why: "Hacer una parte pequeña es mejor que abandonar todo." }
-          ]
-        },
-        {
-          thought: "“Si pido ayuda van a pensar que no sé.”",
-          options: [
-            { text: "Pedir ayuda cuando algo cuesta es de personas listas que quieren aprender.", ok: true, why: "Apoyarte en alguien es una herramienta, no una debilidad." },
-            { text: "Tengo que resolverlo solo/a aunque me frustre.", ok: false, why: "Aguantar frustración a solas a veces solo te agota." },
-            { text: "Mejor ni lo entrego.", ok: false, why: "Preguntar a tiempo te abre caminos." }
-          ]
-        },
-        {
-          thought: "“En este grupo todos se conocen más.”",
-          options: [
-            { text: "Puedo ir presentándome paso a paso sin forzarme a caerle bien a todos hoy.", ok: true, why: "La confianza se construye despacio, no de golpe." },
+function fin(id,n){const t=today(),d=S.done[t]=S.done[t]||[],first=!d.includes(id)&&plan().includes(id);let ex='';
+ if(!d.includes(id))d.push(id);
+ if(first&&plan().every(g=>d.includes(g))){n+=3;ex='🎉 ¡Misiones de hoy completas! +3 de bonus';S.sk=(S.last===ds(-1)?S.sk:0)+1;S.last=t}
+ const u=unlocked();S.st+=n;const nu=unlocked()>u?CR[unlocked()-1]:null;save();burst();
+ v(`<div class="card center"><span class="big pop">${nu?nu[0]:'🏅'}</span><h2>${nu?'¡Nueva criatura!':'¡Buen trabajo, '+esc(S.n)+'!'}</h2>
+ <p class="q" style="margin-top:10px">${nu?nu[1]+': '+nu[2]:'Ganaste ⭐ '+n}</p>${nu?'<p>Ganaste ⭐ '+n+'</p>':''}${ex?'<p class="fb g">'+ex+'</p>':''}
+ <button class="btn" onclick="home()">Volver al mapa</button><button class="btn alt" onclick="go('${id}')">Jugar otra vez (reto nuevo)</button></div>`)}
+function album(){const k=unlocked();
+ v(`<div class="bar"><button class="x" onclick="home()" aria-label="Volver">✕</button><b>📖 Álbum de criaturas</b><span>${k}/${CR.length}</span></div><div class="grid" style="margin-top:14px">
+ ${CR.map((c,i)=>i<k?`<div class="cr"><b>${c[0]}</b><span>${c[1]}</span><small>${c[2]}</small></div>`:`<div class="cr lk"><b>❔</b><span>Secreta</span><small>${i==k?'Te faltan '+(need(k+1)-S.st)+' ⭐':'Sigue explorando'}</small></div>`).join('')}</div>`)}
+home();
+</script></body></html>
