@@ -218,4 +218,294 @@
 
     .badge-item {
       border: 1px solid var(--border);
-      border-radius:
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.86rem;
+      background: var(--bg);
+      opacity: 0.65;
+    }
+
+    .badge-item.unlocked {
+      opacity: 1;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: transparent;
+    }
+
+    .choice-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .tip-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--info-bg);
+      color: var(--info-ink);
+      font-size: 0.9rem;
+    }
+
+    .breath-circle {
+      width: 128px;
+      height: 128px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 3px solid var(--accent);
+      margin: 16px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px;
+      transition: transform 1s ease-in-out;
+      white-space: pre-line;
+    }
+
+    .breath-circle.expand {
+      transform: scale(1.25);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.88rem;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .custom-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .custom-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="stats">
+        <span>⭐ Estrellas: <span id="starsCount">0</span></span>
+        <span>🏅 Insignias: <span id="badgesCount">0</span>/6</span>
+        <span>🔥 Racha: <span id="streakCount">0</span></span>
+      </div>
+      <div class="controls">
+        <select id="themeSelect" aria-label="Cambiar tema visual">
+          <option value="default">Modo Aventura</option>
+          <option value="theme-galaxia">Modo Galaxia</option>
+          <option value="theme-amanecer">Modo Amanecer</option>
+        </select>
+        <button id="resetBtn" type="button">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="hero-header">
+        <img
+          src="https://i.postimg.cc/5tcVT25V/Gemini-Generated-Image-bw348qbw348qbw34.jpg"
+          alt="Carátula Mi Escudo Soy Suficiente"
+          class="hero-thumb"
+        />
+        <div>
+          <h1 style="margin: 0 0 4px 0; font-size: 1.35rem;">Mi Escudo Soy Suficiente</h1>
+          <p class="muted" style="margin: 0;">Retos rápidos sin perder vidas, para fortalecer tu voz, tu calma y tu confianza.</p>
+        </div>
+      </div>
+
+      <div>
+        <strong style="font-size: 0.92rem;">¿Cómo llegas hoy?</strong>
+        <div class="mood-row" id="moodRow"></div>
+      </div>
+
+      <div class="grid-games" id="gameNav">
+        <button class="primary" type="button" data-game="frase">1. Cambia la Frase</button>
+        <button class="primary" type="button" data-game="calma">2. Respuesta con Calma</button>
+        <button class="primary" type="button" data-game="poderes">3. Superpoderes</button>
+        <button class="primary" type="button" data-game="pausa">4. Pausa de 60s</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="shield-box">
+        <svg id="shieldSvg" viewBox="0 0 120 140" width="120" height="140" aria-label="Escudo interactivo de progreso">
+          <path
+            d="M60 10 L104 28 L96 82 C92 108 76 124 60 132 C44 124 28 108 24 82 L16 28 Z"
+            fill="var(--shield-base)"
+            stroke="var(--shield-trim)"
+            stroke-width="5"
+          />
+          <path
+            id="shieldInner"
+            d="M60 24 L90 36 L84 78 C81 98 70 110 60 116 C50 110 39 98 36 78 L30 36 Z"
+            fill="#ffffff"
+            fill-opacity="0.22"
+            style="display: none;"
+          />
+          <polygon
+            id="shieldStar"
+            points="60,44 65,56 78,56 68,64 71,77 60,70 49,77 52,64 42,56 55,56"
+            fill="#facc15"
+            stroke="#ca8a04"
+            stroke-width="2"
+            style="display: none;"
+          />
+          <circle
+            id="shieldRing"
+            cx="60"
+            cy="62"
+            r="34"
+            fill="none"
+            stroke="#fde047"
+            stroke-width="3"
+            stroke-dasharray="6 4"
+            style="display: none;"
+          />
+        </svg>
+
+        <div>
+          <h2 style="margin: 0 0 4px 0; font-size: 1.1rem;">Tu Escudo en Construcción</h2>
+          <p class="muted" id="shieldStatusText" style="margin: 0 0 8px 0;"></p>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameContainer" class="card"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "soy_suficiente_mini_app_v2";
+
+      const BADGES_CATALOG = [
+        { id: "voz_valiente", name: "Voz Valiente", hint: "Cambia 1 pensamiento difícil en 'Cambia la Frase'." },
+        { id: "escudo_calma", name: "Escudo de Calma", hint: "Elige 1 respuesta con calma en 'Respuesta con Calma'." },
+        { id: "constructor_orgullo", name: "Constructor de Orgullo", hint: "Elige o escribe al menos 2 fortalezas." },
+        { id: "maestro_pausa", name: "Maestro de la Pausa", hint: "Completa 1 pausa guiada de 60 segundos." },
+        { id: "mente_firme", name: "Mente Firme", hint: "Suma 50 estrellas en tus retos." },
+        { id: "constancia_real", name: "Constancia Real", hint: "Completa 5 respuestas o retos seguidos." }
+      ];
+
+      const MOODS = [
+        { id: "frustrado", label: "😤 Con algo de enojo o frustración", game: "pausa", note: "Cuando hay enojo o frustración, bajar revoluciones primero ayuda a pensar más claro." },
+        { id: "dudando", label: "🤔 Dudando de mí", game: "frase", note: "Las dudas son normales a esta edad; practicar frases justas le quita fuerza a la crítica." },
+        { id: "tranquilo", label: "😊 Tranquilo/a y con ganas de jugar", game: "poderes", note: "Buen momento para sumar fortalezas a tu escudo y probar distintos retos." },
+        { id: "reto", label: "⚡ Listo/a para un reto", game: "calma", note: "Pon a prueba cómo respondes ante situaciones cotidianas de casa, escuela o pantallas." }
+      ];
+
+      const FRASE_RETOS = [
+        {
+          thought: "“Me equivoqué en esto, no sirvo para nada.”",
+          options: [
+            { text: "Equivocarme es parte de aprender; hoy ya sé algo que antes no.", ok: true, why: "Separar un error de tu valor personal te permite seguir intentando sin castigarte." },
+            { text: "Mejor ya no lo intento nunca más.", ok: false, why: "Rendirse de golpe te quita la chance de mejorar con práctica." },
+            { text: "Soy el peor de todos.", ok: false, why: "Exagerar el fallo hace más grande el problema y te baja el ánimo." }
+          ]
+        },
+        {
+          thought: "“Todos lo hacen más rápido que yo.”",
+          options: [
+            { text: "Cada persona avanza a su propio ritmo; lo importante es mi avance.", ok: true, why: "Medirte por tu propio progreso te da seguridad real." },
+            { text: "Si no soy el primero, no vale la pena.", ok: false, why: "Tu valor no depende de ir más rápido que los demás." },
+            { text: "Voy a fingir que no me importa para no quedar mal.", ok: false, why: "Esconder lo que sientes cansa mucho más que pedir un respiro." }
+          ]
+        },
+        {
+          thought: "“Si digo lo que pienso, a lo mejor se burlan.”",
+          options: [
+            { text: "Mi opinión importa; puedo decirla con claridad y respeto.", ok: true, why: "Hablar con calma fortalece tu voz poco a poco." },
+            { text: "Mejor me callo siempre y nunca digo nada.", ok: false, why: "Callarte todo el tiempo hace que tu voz se sienta pequeña." },
+            { text: "Voy a gritar para que me hagan caso.", ok: false, why: "Gritar suele generar más choque que escucha." }
+          ]
+        },
+        {
+          thought: "“A la primera no me salió, entonces no puedo.”",
+          options: [
+            { text: "Casi nada sale perfecto a la primera; puedo probar otro intento.", ok: true, why: "La constancia construye habilidad más que la perfección." },
+            { text: "Esto es imposible para mí.", ok: false, why: "Decir 'imposible' cierra la puerta antes de aprender el truco." },
+            { text: "Qué flojera seguir.", ok: false, why: "Es válido descansar 2 minutos, pero no darte por vencido/a por un intento." }
+          ]
+        },
+        {
+          thought: "“Me regañaron, seguro soy un problema.”",
+          options: [
+            { text: "Que me corrijan una conducta no significa que yo sea malo/a.", ok: true, why: "Una cosa es lo que hiciste y otra muy distinta quién eres." },
+            { text: "Siempre hago todo mal.", ok: false, why: "Generalizar te hace cargar culpas que no te corresponden." },
+            { text: "Ya nada me importa.", ok: false, why: "Apagarte por dentro no resuelve lo que pasó." }
+          ]
+        },
+        {
+          thought: "“No me invitaron, seguro ya no les caigo bien.”",
+          options: [
+            { text: "A veces pasan cosas por horarios o planes distintos; no es automático que me rechacen.", ok: true, why: "Evitar adivinar lo peor te ahorra angustia innecesaria." },
+            { text: "Nadie me quiere.", ok: false, why: "Un momento puntual no borra a quienes sí te aprecian." },
+            { text: "Tampoco quiero saber nada de nadie.", ok: false, why: "Aislarte enojado/a puede hacerte sentir más solo/a." }
+          ]
+        },
+        {
+          thought: "“Me cuesta trabajo concentrarme hoy.”",
+          options: [
+            { text: "Hoy mi mente está más cansada; puedo hacer una pausa corta y avanzar poco a poco.", ok: true, why: "Adaptar tu ritmo a cómo estás hoy es cuidarte." },
+            { text: "Estoy tonto/a hoy.", ok: false, why: "Tener un día pesado no define tu inteligencia." },
+            { text: "Voy a dejar todo tirado.", ok: false, why: "Hacer una parte pequeña es mejor que abandonar todo." }
+          ]
+        },
+        {
+          thought: "“Si pido ayuda van a pensar que no sé.”",
+          options: [
+            { text: "Pedir ayuda cuando algo cuesta es de personas listas que quieren aprender.", ok: true, why: "Apoyarte en alguien es una herramienta, no una debilidad." },
+            { text: "Tengo que resolverlo solo/a aunque me frustre.", ok: false, why: "Aguantar frustración a solas a veces solo te agota." },
+            { text: "Mejor ni lo entrego.", ok: false, why: "Preguntar a tiempo te abre caminos." }
+          ]
+        },
+        {
+          thought: "“En este grupo todos se conocen más.”",
+          options: [
+            { text: "Puedo ir presentándome paso a paso sin forzarme a caerle bien a todos hoy.", ok: true, why: "La confianza se construye despacio, no de golpe." },
