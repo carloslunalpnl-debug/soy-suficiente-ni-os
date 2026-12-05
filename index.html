@@ -1,60 +1,39 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mi Escudo Soy Suficiente – Juego de Autoestima Infantil</title>
-    <meta
-      name="description"
-      content="Bono interactivo del kit Soy suficiente y Aprender a quererme para niñas y niños de 8 a 12 años: juegos, calma y superpoderes."
-    />
-    <meta property="og:site_name" content="Mi Escudo Soy Suficiente" />
-    <meta property="og:title" content="Mi Escudo Soy Suficiente" />
-    <meta
-      property="og:description"
-      content="Bono interactivo del kit Soy suficiente y Aprender a quererme para niñas y niños de 8 a 12 años: juegos, calma y superpoderes."
-    />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://i.postimg.cc/CxVy4Ljr/Gemini-Generated-Image-rf101yrf101yrf10.jpg"
-    />
-    <meta
-      property="og:image:secure_url"
-      content="https://i.postimg.cc/CxVy4Ljr/Gemini-Generated-Image-rf101yrf101yrf10.jpg"
-    />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:alt" content="Carátula de Mi Escudo Soy Suficiente" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mi Escudo Soy Suficiente" />
-    <meta
-      name="twitter:description"
-      content="Bono interactivo del kit Soy suficiente y Aprender a quererme para niñas y niños de 8 a 12 años."
-    />
-    <meta
-      name="twitter:image"
-      content="https://i.postimg.cc/CxVy4Ljr/Gemini-Generated-Image-rf101yrf101yrf10.jpg"
-    />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Mi Escudo Soy Suficiente",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "All",
-        "image": "https://i.postimg.cc/CxVy4Ljr/Gemini-Generated-Image-rf101yrf101yrf10.jpg",
-        "description": "Bono interactivo del kit Soy suficiente y Aprender a quererme para niñas y niños de 8 a 12 años."
-      }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+{
+  "name": "react-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0",
+    "express": "^4.21.2",
+    "dotenv": "^17.2.3",
+    "motion": "^12.23.24"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "@types/express": "^4.17.21"
+  }
+}
